@@ -1,31 +1,20 @@
 {
- "heating-v1": [
-  "contains"
- ],
+ "heating-v1": [],
  "algorithms-cpp": [],
  "oop-cpp-1": [
   "addPeople",
-  "find",
   "getCountry",
   "getPlotnost",
   "getSquare",
   "getYearFound",
-  "insert",
   "isEmpty",
-  "push",
-  "remove",
   "setCountry",
   "setSquare"
  ],
  "oop-cpp-2": [
-  "find",
-  "getDiagonal",
-  "insert",
-  "push",
-  "remove"
+  "getDiagonal"
  ],
  "oop-cpp-3": [
-  "find",
   "findAll",
   "forEach",
   "getAge",
@@ -37,7 +26,6 @@
   "insert",
   "isEmpty",
   "isMegapolis",
-  "push",
   "remove",
   "removePeople",
   "setCountry",
@@ -92,44 +80,22 @@
  "py-blogicum": [
   "index"
  ],
- "fx-python": [
-  "add"
- ],
- "fx-javascript": [
-  "add"
- ],
- "fx-typescript": [
-  "add"
- ],
- "fx-java": [
-  "add"
- ],
- "fx-csharp": [
-  "Add"
- ],
- "fx-cpp": [
-  "add"
- ],
+ "fx-python": [],
+ "fx-javascript": [],
+ "fx-typescript": [],
+ "fx-java": [],
+ "fx-csharp": [],
+ "fx-cpp": [],
  "fx-c": [],
  "fx-go": [
   "Add"
  ],
  "fx-rust": [],
- "fx-kotlin": [
-  "add"
- ],
- "fx-swift": [
-  "add"
- ],
- "fx-php": [
-  "add"
- ],
- "fx-ruby": [
-  "add"
- ],
- "fx-dart": [
-  "add"
- ],
+ "fx-kotlin": [],
+ "fx-swift": [],
+ "fx-php": [],
+ "fx-ruby": [],
+ "fx-dart": [],
  "fx-scala": [
   "add"
  ],
@@ -142,14 +108,11 @@
   "open",
   "write"
  ],
- "rust-tokens": [
-  "count"
- ],
+ "rust-tokens": [],
  "ts-kronvar-desktop": [
   "removeProject"
  ],
  "java-crash": [
-  "at",
   "clear",
   "existsByUser_IdAndPieceIndex",
   "findAllByOrderByCreatedAtDesc",
@@ -158,9 +121,7 @@
   "findByTournament_IdOrderByPointsDesc",
   "findByUser_IdAndStatus",
   "findByUser_IdOrderByPieceIndexAsc",
-  "get",
   "hex",
-  "set",
-  "update"
+  "set"
  ]
 }

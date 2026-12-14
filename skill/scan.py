@@ -385,7 +385,10 @@ def text_report(name, lines):
     parens = text.count("(") / total
     enums = sum(1 for _, x in sents if x.count(",") >= 3 and not RELATIVE.search(x.lower())) / total
     bold_leads = sum(1 for l in body if re.match(r"^\s*([-*•]\s*|\d+[.)]\s*)?\*\*[^*]{2,60}\*\*", l))
-    verdict = ai_style_verdict(per1000, avg, short / total, parts1000, parens, enums, bold_leads)
+    complex_share = sum(1 for sc, _, _, r, _ in flagged if r) / total
+    simplicity = simplicity_verdict(avg, long_ / total, complex_share)
+    template = template_verdict(per1000, bold_leads, cats.get("парная связка", 0))
+    verdict = f"простота — {simplicity}; шаблонность — {template}"
     print(f"  причастий на 1000 слов: {parts1000:.0f}, скобок на предложение: {parens:.2f}, "
           f"предложений-перечислений: {100 * enums:.0f}%, абзацев и пунктов с жирным началом: {bold_leads}; "
           f"оценка стиля: {verdict}")
@@ -397,18 +400,22 @@ def text_report(name, lines):
         print(f"    {Path(name).name}:{ln}  [{'; '.join(tags)}]  {s[:160]}")
 
 
-def ai_style_verdict(per1000, avg_len, short_share, parts1000, parens, enums, bold_leads=0):
-    """Грубая подсказка, а не детектор авторства. Пороги подобраны на bench/essays (train + holdout1);
-    признак «жирное начало абзаца» добавлен в раунде 4 до генерации holdout3."""
-    points = 2 if per1000 >= 25 else 1 if per1000 >= 15 else 0
-    points += 1 if avg_len >= 12 else 0
-    points += 1 if short_share < 0.30 else 0
-    points += 1 if parts1000 >= 10 or parens >= 0.07 or enums >= 0.12 or bold_leads >= 5 else 0
-    if points >= 3:
-        return f"похоже на типичный текст ИИ ({points}/5)"
-    if points == 2:
-        return f"есть признаки шаблонного стиля ({points}/5)"
-    return f"простой живой текст ({points}/5)"
+def simplicity_verdict(avg_len, long_share, complex_share):
+    """Насколько просто читать: длина и сложность предложений. Цель — «простой»."""
+    if avg_len >= 15 or long_share >= 0.08 or complex_share >= 0.20:
+        return "тяжёлый текст"
+    if avg_len >= 12 or long_share >= 0.03 or complex_share >= 0.10:
+        return "средний"
+    return "простой"
+
+
+def template_verdict(per1000, bold_leads, paired):
+    """Шаблонность («ИИ-стиль»): нужны сами шаблоны — конструкции или оформление «**Термин.**». Не детектор авторства."""
+    if per1000 >= 25 or (per1000 >= 10 and (bold_leads >= 5 or paired >= 2)):
+        return "высокая"
+    if per1000 >= 10 or bold_leads >= 5 or paired >= 2:
+        return "средняя"
+    return "низкая"
 
 
 def code_stats(name, lines, ext):
@@ -641,9 +648,279 @@ def find_unused(code_files, ref_files=()):
                 dead.add(name)
                 changed = True
     unused = sorted(((n, decl[n]) for n in dead), key=lambda x: (str(x[1][0][0]), x[1][0][1]))
-    doubtful = sorted(((n, decl[n]) for n in decl if n in COMMON_NAMES and n not in dead and n not in skip),
-                      key=lambda x: (str(x[1][0][0]), x[1][0][1]))
+    doubtful = [n for n in decl if n in COMMON_NAMES and n not in dead and n not in skip]
+    doubtful = [n for n in doubtful if not called_on_own_class(n, decl[n], sources)]
+    doubtful = sorted(((n, decl[n]) for n in doubtful), key=lambda x: (str(x[1][0][0]), x[1][0][1]))
     return unused, doubtful
+
+
+def class_of(f, lines, i):
+    """Класс, которому принадлежит объявление в строке i: Class::name или ближайший class/struct выше."""
+    m = re.search(r"\b(\w+)::~?\w+\s*\(", lines[i - 1])
+    if m:
+        return m.group(1)
+    for j in range(i - 1, -1, -1):
+        m = re.match(r"^\s*(?:[\w\s]*\s)?(?:class|struct|interface|object|record|trait|protocol|impl)\s+(\w+)", lines[j])
+        if m:
+            return m.group(1)
+    return None
+
+
+def called_on_own_class(name, where, sources):
+    """True, если имя вызывается на объекте своего класса: obj.name(), где obj объявлен с этим типом,
+    или без объекта внутри файлов этого класса. Снимает ложную тревогу «имя как у метода библиотеки»."""
+    owners = {class_of(f, sources[f], i) for f, i in where} - {None}
+    if not owners:
+        return False
+    all_code = "\n".join("\n".join(l) for l in sources.values())
+    e = re.escape(name)
+    for cls in owners:
+        c = re.escape(cls)
+        holders = set(re.findall(rf"\b{c}\s*(?:<[^>]*>)?\s*>*\s*[&*]?\s+(\w+)\s*[;=({{,)\]]", all_code))
+        holders |= set(re.findall(rf"(\w+)\s*(?::\s*\w+\s*)?=\s*(?:new\s+)?{c}\s*[({{<.]", all_code))
+        holders |= set(re.findall(rf"(\w+)\s*:\s*{c}\b", all_code))
+        for h in holders:
+            if re.search(rf"\b{re.escape(h)}\s*(?:\([^()]*\))?\s*(?:\.|->|\?\.)\s*{e}\s*\(", all_code):
+                return True
+        for f, lines in sources.items():
+            text = "\n".join(lines)
+            if re.search(rf"\b{c}::|\b(class|struct|impl|object)\s+{c}\b", text):
+                for line in lines:
+                    if (re.search(rf"(?<![\w.>])(?:this\.|self\.|this->)?{e}\s*\(", line)
+                            and not declared_name(line, f.suffix.lower())):
+                        return True
+    return False
+
+
+def ext_is_header(f):
+    return f.suffix.lower() in {".h", ".hpp", ".hh", ".hxx"}
+
+
+MUTATORS = r"(push_back|emplace_back|push|append|add|Add|insert|put|extend|update|set|clear|remove|pop|push_front)"
+
+
+def find_write_only_fields(sources, ref_texts=()):
+    """Поля, в которые пишут, но которые нигде не читают. Только подсказка: сериализацию, ORM, шаблоны не видно."""
+    ref_words = set()
+    for t in ref_texts:
+        ref_words.update(re.findall(r"[A-Za-z_]\w*", t))
+    ruby_readers = set()
+    for f, lines in sources.items():
+        if LANG.get(f.suffix.lower()) == "ruby":
+            for l in lines:
+                if re.match(r"\s*attr_(reader|accessor)\b", l):
+                    ruby_readers.update(re.findall(r":(\w+)", l))
+    cand = defaultdict(list)
+    for f, lines in sources.items():
+        lang = LANG.get(f.suffix.lower())
+        if lang in {"go", "rust"} or is_test_file(f):
+            continue  # структуры Go/Rust часто читает сериализация по тегам
+        text = "\n".join(lines)
+        if re.search(r"@dataclass|\bdata class\b|\brecord\s+\w+\s*\(|@Data\b|@Entity\b|\bBaseModel\)|models\.Model\)|"
+                     r"@Serializable|Codable|Serializable|json:\"", text):
+            continue
+        for i, line in enumerate(lines, 1):
+            code = strip_line_comment(line, f.suffix.lower())
+            for m in re.finditer(r"(?:\bself\.|\bthis\.|\bthis->|\$this->|@)([A-Za-z_]\w*)\s*(?:=(?!=)|\+=|-=)", code):
+                cand[m.group(1)].append((f, i))
+            header_or_class = ext_is_header(f) or (lang in {"java", "csharp", "dart"} and re.match(
+                r"^( {2}| {4}|\t)(?! )(?:(?:public|private|protected|internal|readonly|final|late)\s)", line))
+            if (lang in CALL_REF and header_or_class and line[:1].isspace() and "(" not in code
+                    and not re.search(r"\b(return|using|typedef|static|const|constexpr)\b", code)
+                    and not re.search(r"\w*(Guard|Lock|Scope|Mutex|Thread|lock_guard|unique_lock)\b", code)):
+                m = re.match(r"^\s+(?:(?:public|private|protected|internal|readonly|mutable|final|late)\s+)*"
+                             r"[\w:<>,\[\]\*&\?\.]+\s+[\*&]?(\w+)\s*(?:=[^=]|;|\{)", code)
+                if m and m.group(1) not in KEYWORDS:
+                    cand[m.group(1)].append((f, i))
+    out = []
+    for name, where in cand.items():
+        if len(name) < 3 or name.startswith("_") and len(name) < 4 or name in ref_words or name in ruby_readers:
+            continue
+        e = re.escape(name)
+        decl_lines = set(where)
+        read = False
+        for f, lines in sources.items():
+            ext = f.suffix.lower()
+            for i, line in enumerate(lines, 1):
+                code = strip_line_comment(line, ext)
+                if (f, i) in decl_lines and not re.search(rf"=[^=].*\b{e}\b.*\b{e}\b", code):
+                    rest = re.sub(rf"(?:self\.|this\.|this->|\$this->|@)?\b{e}\s*(?:=(?!=)|\+=|-=)", "", code, count=1)
+                    if not re.search(rf"(?:self\.|this\.|this->|\$this->|@)\b{e}\b", rest):
+                        continue
+                    code = rest
+                for m in re.finditer(rf"(?<![\w$])(\$this->|this->|this\.|self\.|@|\.|->)?{e}\b(?!\s*\()", code):
+                    after = code[m.end():]
+                    before = code[:m.start()]
+                    if re.match(r"\s*(=(?!=)|\+=|-=)", after):
+                        continue  # запись
+                    if re.match(rf"\s*(\.|->)\s*{MUTATORS}\s*\(", after):
+                        continue  # list.append(...) — тоже запись
+                    if not m.group(1) and LANG.get(ext) not in CALL_REF:
+                        continue  # в Python/JS/PHP/Ruby поле читают только через self./this./@
+                    if not m.group(1) and re.search(r"[(,]\s*(const\s+)?[\w:<>]+\s*[&*]?\s*$", before):
+                        continue  # параметр функции с тем же именем
+                    if re.match(r"\s*[:,]\s*$|^\s*$", before) and re.match(r"\s*[({]", after):
+                        continue  # список инициализации конструктора
+                    read = True
+                    break
+                if read:
+                    break
+            if read:
+                break
+        if not read:
+            out.append((name, sorted(set(where), key=lambda x: (str(x[0]), x[1]))))
+    return sorted(out, key=lambda x: (str(x[1][0][0]), x[1][0][1]))
+
+
+TERMINATORS = r"(return\b|throw\b|raise\b|break\b|continue\b|exit\(|sys\.exit\(|panic!?\(|os\.Exit\()"
+REACHABLE_AFTER = r"^(\}|case\b|default\b|else\b|elif\b|elsif\b|except\b|finally\b|catch\b|end\b|\)|#|\w+:\s*$|@|rescue\b|when\b|ensure\b|fallthrough\b)"
+
+
+def find_unreachable(sources):
+    """Строки сразу после return/throw/break/continue в том же блоке и ветки вида if (false)."""
+    out = []
+    for f, lines in sources.items():
+        ext = f.suffix.lower()
+        lang = LANG.get(ext)
+        strings = in_text_block(lines, ext)
+        for i, line in enumerate(lines, 1):
+            if i in strings or is_comment(line, ext):
+                continue
+            code = strip_line_comment(line, ext).strip()
+            if re.match(r"^(if|while)\s*\(?\s*(false|False|0|nil|null)\s*\)?\s*[:{]?\s*$", code):
+                out.append((f, i, "условие всегда ложно", line.strip()))
+                continue
+            if not re.match(TERMINATORS, code):
+                continue
+            if code.endswith(("(", "[", "{", ",", "\\", "+", "-", "*", "/", "&&", "||", "?", ":", ".", "=")) \
+                    or code.count("(") > code.count(")"):
+                continue  # оператор продолжается на следующей строке
+            if lang in {"c", "cpp", "java", "csharp", "php", "dart", "rust"} and not re.search(
+                    r"[;})]\s*$|\b(return|break|continue)\s*$", code):
+                continue
+            indent = len(line) - len(line.lstrip())
+            for j in range(i, min(len(lines), i + 5)):
+                nxt = lines[j]
+                if not nxt.strip() or is_comment(nxt, ext) or (j + 1) in strings:
+                    continue
+                n_indent = len(nxt) - len(nxt.lstrip())
+                t = nxt.strip()
+                if n_indent == indent and not re.match(REACHABLE_AFTER, t) and not re.match(r"^\s*#\s*(endif|else|elif)", nxt):
+                    out.append((f, j + 1, f"после «{code.split()[0].rstrip(';(')}» в строке {i}", t))
+                break
+    return out
+
+
+def param_arity(params):
+    """(минимум, максимум) аргументов по тексту параметров; '...' или *args — без ограничения."""
+    params = params.strip()
+    if not params or params == "void":
+        return 0, 0
+    depth, parts, cur = 0, [], ""
+    for ch in params:
+        if ch in "<([{":
+            depth += 1
+        elif ch in ">)]}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    if any("..." in p or p.strip().startswith(("*", "params ")) for p in parts):
+        return 0, 99
+    required = sum(1 for p in parts if "=" not in p)
+    return required, len(parts)
+
+
+def call_args(text, start):
+    """Число аргументов вызова, открывающая скобка которого стоит в text[start]."""
+    depth, count, nonempty = 0, 1, False
+    for ch in text[start:start + 2000]:
+        if ch in "([{":
+            depth += 1
+            if depth == 1:
+                continue
+        elif ch in ")]}":
+            depth -= 1
+            if depth == 0:
+                return count if nonempty else 0
+        if depth == 1:
+            if ch == ",":
+                count += 1
+            elif not ch.isspace():
+                nonempty = True
+    return None
+
+
+def find_unused_overloads(sources):
+    """Перегрузки и конструкторы (C++, Java, C#), для числа аргументов которых нет ни одного вызова."""
+    sigs = defaultdict(list)  # имя -> [(файл, строка, мин, макс)]
+    for f, lines in sources.items():
+        ext = f.suffix.lower()
+        if LANG.get(ext) not in {"c", "cpp", "java", "csharp"} or is_test_file(f):
+            continue
+        for i, line in enumerate(lines, 1):
+            if is_comment(line, ext):
+                continue
+            decos = decorators(lines, i)
+            if any(is_framework_annotation(d, LANG.get(ext)) for d in decos):
+                continue
+            name = declared_name(line, ext, decos)
+            ctor = re.match(r"^\s*(?:(?:public|private|protected|internal|explicit|inline|constexpr)\s+)*"
+                            r"(?:(\w+)::)?(\w+)\s*\(", clean_c_line(line))
+            if not name and ctor and (ctor.group(1) == ctor.group(2) or class_of(f, lines, i) == ctor.group(2)):
+                name = ctor.group(2)
+            if not name:
+                continue
+            joined = " ".join(lines[i - 1:i + 3])
+            k = joined.find(name + "(") if name + "(" in joined else joined.find(name + " (")
+            if k < 0:
+                continue
+            n = call_args(joined, joined.index("(", k))
+            m = re.search(re.escape(name) + r"\s*\((.*)", joined)
+            if n is None or not m:
+                continue
+            depth, params = 1, ""
+            for ch in m.group(1):
+                depth += (ch == "(") - (ch == ")")
+                if depth == 0:
+                    break
+                params += ch
+            if re.search(r"(const\s+)?\b" + re.escape(name) + r"\s*&", params) or "&&" in params:
+                continue  # конструктор копирования/перемещения
+            lo, hi = param_arity(params)
+            sigs[(class_of(f, lines, i), name)].append((f, i, lo, hi))
+    all_text = {f: "\n".join(l) for f, l in sources.items()}
+    out = []
+    merged = defaultdict(list)  # объявление в .h и определение Class::name в .cpp — один класс
+    for (cls, name), decls in sigs.items():
+        merged[(cls, name)] += decls
+    for (cls, name), decls in merged.items():
+        arities = {(lo, hi) for _, _, lo, hi in decls}
+        if len(arities) < 2:
+            continue  # не перегружено
+        calls = []
+        for f, text in all_text.items():
+            for m in re.finditer(rf"\b{re.escape(name)}\s*[({{]|\b{re.escape(name)}\s+\w+\s*[({{;]", text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                if (f, line_no) in {(d[0], d[1]) for d in decls}:
+                    continue
+                if text[m.end() - 1] == ";":
+                    calls.append(0)
+                    continue
+                n = call_args(text, m.end() - 1)
+                if n is not None:
+                    calls.append(n)
+        if re.search(r"emplace|make_shared|make_unique|Activator|newInstance|reflect", "\n".join(all_text.values())) \
+                and name[:1].isupper():
+            continue  # конструктор могут вызывать неявно
+        for lo, hi in sorted(arities):
+            if not any(lo <= c <= hi for c in calls):
+                where = [(f, i) for f, i, a, b in decls if (a, b) == (lo, hi)]
+                out.append((name, lo, hi, where))
+    return out
 
 
 def main():
@@ -674,6 +951,25 @@ def main():
                     print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
                     break
     unused, doubtful = find_unused(code_files, ref_files)
+    sources = {f: f.read_text(errors="ignore").splitlines() for f in code_files}
+    overloads = find_unused_overloads(sources)
+    if overloads:
+        print("\nПерегрузки и конструкторы без вызовов с таким числом аргументов (проверь вручную):")
+        for name, lo, hi, where in overloads:
+            places = ", ".join(f"{f.name}:{n}" for f, n in where)
+            args = f"{lo}" if lo == hi else f"{lo}–{hi}"
+            print(f"  {name}({args} арг.)  [перегрузка не вызывается]  {places}")
+    fields = find_write_only_fields(sources, [f.read_text(errors="ignore") for f in ref_files])
+    if fields:
+        print("\nПоля, которые записывают, но не читают (проверь: не читает ли их сериализация, шаблон, ORM):")
+        for name, where in fields:
+            places = ", ".join(f"{f.name}:{n}" for f, n in where[:4])
+            print(f"  {name}  [только запись]  {places}")
+    unreachable = find_unreachable(sources)
+    if unreachable:
+        print("\nНедостижимый код:")
+        for f, n, why, text in unreachable:
+            print(f"  {f.name}:{n}  [недостижимо: {why}]  {text[:100]}")
     if doubtful:
         print("\nПроверь вручную (имя как у метода стандартной библиотеки, ссылки могут быть не на этот метод):")
         for name, where in doubtful:
