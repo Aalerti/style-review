@@ -104,6 +104,16 @@ def cs_targets(root):
     return out
 
 
+def append_cpp(cpp, text):
+    """Добавляет определение в конец .cpp, но внутрь namespace, если файл в нём."""
+    src = cpp.read_text(errors="ignore").rstrip("\n")
+    if re.search(r"^namespace\s+\w+", src, re.M) and src.endswith("}"):
+        src = src[:-1].rstrip("\n") + "\n" + text + "\n}"
+    else:
+        src += "\n" + text
+    cpp.write_text(src + "\n")
+
+
 def insert(path, at, text):
     lines = path.read_text(errors="ignore").splitlines()
     lines[at:at] = text.splitlines()
@@ -135,14 +145,12 @@ def mutate(root, lang, kind, name, rnd):
         if kind == "chain":
             helper = name + "Part"
             insert(h, at, f"    int {name}() const;\n    int {helper}() const;")
-            with cpp.open("a") as out:
-                out.write(f"\nint {cls}::{helper}() const\n{{\n    return 1;\n}}\n"
-                          f"\nint {cls}::{name}() const\n{{\n    return {helper}() + 1;\n}}\n")
+            append_cpp(cpp, f"\nint {cls}::{helper}() const\n{{\n    return 1;\n}}\n"
+                            f"\nint {cls}::{name}() const\n{{\n    return {helper}() + 1;\n}}")
             return [name, helper]
         attr = "[[nodiscard]] " if kind == "decorated" else ""
         insert(h, at, f"    {attr}int {name}() const;")
-        with cpp.open("a") as out:
-            out.write(f"\nint {cls}::{name}() const\n{{\n    return 0;\n}}\n")
+        append_cpp(cpp, f"\nint {cls}::{name}() const\n{{\n    return 0;\n}}")
         return [name]
     if lang == "cs":
         targets = cs_targets(root)
