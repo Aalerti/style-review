@@ -1,0 +1,19 @@
+[
+ {"id": "heating-v1", "lang": "cpp", "path": "/tmp/sr/v1/src", "note": "финальная лаба по отоплению (git HEAD)"},
+ {"id": "algorithms-cpp", "lang": "cpp", "path": "~/Projects/ClionProjects/algorithms-cpp"},
+ {"id": "oop-cpp-1", "lang": "cpp", "path": "~/Projects/ClionProjects/first_project_oop_course"},
+ {"id": "oop-cpp-2", "lang": "cpp", "path": "~/Projects/ClionProjects/second_project_oop_ssu"},
+ {"id": "oop-cpp-3", "lang": "cpp", "path": "~/Projects/ClionProjects/third_project_oop_course"},
+ {"id": "ssu-labs", "lang": "cpp", "path": "~/Projects/ClionProjects/SSU_laboratory_work"},
+ {"id": "cs-lab1-1", "lang": "cs", "path": "~/Projects/RiderProjects/Lab1_1"},
+ {"id": "cs-lab1-3", "lang": "cs", "path": "~/Projects/RiderProjects/Lab1_3"},
+ {"id": "cs-lab4-3", "lang": "cs", "path": "~/Projects/RiderProjects/Lab4_3"},
+ {"id": "cs-lab5", "lang": "cs", "path": "~/Projects/RiderProjects/Lab5Variant6"},
+ {"id": "cs-oop", "lang": "cs", "path": "~/Projects/RiderProjects/oop-csharp"},
+ {"id": "py-oop-1", "lang": "py", "path": "~/Projects/PycharmProjects/python-oop-first-laboratory"},
+ {"id": "py-backend", "lang": "py", "path": "~/Projects/PycharmProjects/python-backend-lab"},
+ {"id": "py-ml-edu", "lang": "py", "path": "~/Projects/PycharmProjects/ml-education"},
+ {"id": "py-quiver", "lang": "py", "path": "~/Projects/PycharmProjects/quiver-agent-tools"},
+ {"id": "py-neoflex", "lang": "py", "path": "~/Projects/PycharmProjects/neoflex-ai-engineering-lab"},
+ {"id": "py-blogicum", "lang": "py", "path": "~/Projects/PycharmProjects/blogicum-final"}
+]
