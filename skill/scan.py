@@ -448,9 +448,10 @@ def text_report(name, lines):
           f"предложений-перечислений: {100 * enums:.0f}%, абзацев и пунктов с жирным началом: {bold_leads}; "
           f"оценка стиля: {verdict}")
     flagged.sort(key=lambda x: (-x[0], x[1]))
+    limit = len(flagged) if SHOW_ALL else 15
     if flagged:
-        print(f"  предложения, которые стоит упростить ({len(flagged)}, показаны первые 15):")
-    for score, ln, s, reasons, found in flagged[:15]:
+        print(f"  предложения, которые стоит упростить ({len(flagged)}, показаны первые {min(limit, len(flagged))}):")
+    for score, ln, s, reasons, found in flagged[:limit]:
         tags = reasons + [f"«{frag}»" for _, frag, _ in found]
         print(f"    {Path(name).name}:{ln}  [{'; '.join(tags)}]  {s[:160]}")
 
@@ -984,7 +985,14 @@ def find_unused_overloads(sources):
     return out
 
 
+SHOW_ALL = False
+
+
 def main():
+    global SHOW_ALL
+    if "--all" in sys.argv:  # показать все предложения к правке, а не первые 15 (нужно бенчмарку)
+        sys.argv.remove("--all")
+        SHOW_ALL = True
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     code_files, ref_files = [], []

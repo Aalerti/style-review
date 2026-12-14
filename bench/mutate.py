@@ -9,6 +9,7 @@
 """
 import argparse
 import json
+import os
 import random
 import re
 import shutil
@@ -229,9 +230,14 @@ def generic_mutate(root, lang, kind, name, rnd):
     return expected
 
 
+def scan_path():
+    """Какой scan.py проверяем: по умолчанию текущий, для истории — версия из старого коммита."""
+    return os.environ.get("STYLE_REVIEW_SCAN", str(ROOT / "skill" / "scan.py"))
+
+
 def unused_names(root):
     """Все находки сканера как набор ключей: имена, «имя(N арг.)» для перегрузок, UNREACH для маркера."""
-    out = subprocess.run([sys.executable, str(ROOT / "skill" / "scan.py"), str(root)],
+    out = subprocess.run([sys.executable, scan_path(), str(root)],
                          capture_output=True, text=True).stdout
     keys = set()
     for l in out.splitlines():
@@ -350,14 +356,10 @@ def mutate_extra(root, lang, kind, name, rnd):
     return None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/tmp/srbench")
-    ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--per-case", type=int, default=3)
-    args = ap.parse_args()
-    rnd = random.Random(args.seed)
-    out = Path(args.out)
+def run(per_case=2, seed=1, out="/tmp/srbench"):
+    """Прогон мутационного бенчмарка. Возвращает список результатов по мутациям и чистым проектам."""
+    rnd = random.Random(seed)
+    out = Path(out)
     cases = json.loads((ROOT / "bench" / "cases.json").read_text())
     results = []
     for case in cases:
@@ -371,7 +373,7 @@ def main():
         words = all_words(clean)
         plain = [n for n in PLAIN_NAMES if n not in words and snake(n) not in words]
         colliding = [n for n in COLLIDING_NAMES if n in words or snake(n) in words]
-        kinds = ["plain"] * args.per_case + ["collide", "chain", "decorated", "unreachable", "field", "overload"]
+        kinds = ["plain"] * per_case + ["collide", "chain", "decorated", "unreachable", "field", "overload"]
         for k, kind in enumerate(kinds):
             pool = colliding if kind == "collide" else [n for n in plain if n != locals().get("name")]
             if not pool:
@@ -395,6 +397,16 @@ def main():
                             "hit": hit, "new_false_positives": new_fp})
         results.append({"case": case["id"], "lang": case["lang"], "kind": "clean", "baseline": sorted(base)})
     (out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
+    return results
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="/tmp/srbench")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--per-case", type=int, default=3)
+    args = ap.parse_args()
+    results = run(args.per_case, args.seed, args.out)
     summary = {}
     for r in results:
         if r["kind"] == "clean":
