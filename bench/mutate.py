@@ -122,6 +122,8 @@ def insert(path, at, text):
 
 def mutate(root, lang, kind, name, rnd):
     """Вставляет мутацию; возвращает список имён, которые должен найти детектор, или None."""
+    if lang in GENERIC:
+        return generic_mutate(root, lang, kind, name, rnd)
     if lang == "py":
         targets = py_targets(root)
         if not targets:
@@ -167,6 +169,64 @@ def mutate(root, lang, kind, name, rnd):
         insert(f, at, f"\n{attr}{ind}public int {n}()\n{ind}{{\n{ind}    return 0;\n{ind}}}")
         return [n]
     return None
+
+
+# Шаблоны для остальных языков: функция в конце файла (или перед последней «}» для Java, C#, Scala).
+# {n} — имя, {h} — имя помощника в цепочке, {call} — тело, которое вызывает помощника.
+GENERIC = {
+    "js": ("js", "camel", "function {n}() {{\n  return {body};\n}}", "/** @deprecated */", False),
+    "ts": ("ts", "camel", "function {n}(): number {{\n  return {body};\n}}", "/** @deprecated */", False),
+    "go": ("go", "camel", "func {n}() int {{\n\treturn {body}\n}}", "//go:noinline", False),
+    "rust": ("rs", "snake", "fn {n}() -> i32 {{\n    {body}\n}}", "#[inline]", False),
+    "kotlin": ("kt", "camel", "fun {n}(): Int {{\n    return {body}\n}}", "@Deprecated(\"old\")", False),
+    "swift": ("swift", "camel", "func {n}() -> Int {{\n    return {body}\n}}", "@discardableResult", False),
+    "php": ("php", "camel", "function {n}(): int\n{{\n    return {body};\n}}", "#[Deprecated]", False),
+    "ruby": ("rb", "snake", "def {n}\n  {body}\nend", "", False),
+    "scala": ("scala", "camel", "  def {n}(): Int = {{\n    {body}\n  }}", "  @deprecated", True),
+    "dart": ("dart", "camel", "int {n}() {{\n  return {body};\n}}", "@deprecated", False),
+    "c": ("c", "snake", "int {n}(void)\n{{\n    return {body};\n}}", "static inline", False),
+    "java": ("java", "camel", "    static int {n}() {{\n        return {body};\n    }}", "    @Deprecated", True),
+}
+
+
+def name_style(name, style):
+    return snake(name) if style == "snake" else name
+
+
+def generic_mutate(root, lang, kind, name, rnd):
+    ext, style, tpl, deco, inside = GENERIC[lang]
+    files_ = [f for f in root.rglob(f"*.{ext}") if not scan.is_test_file(f)]
+    if not files_:
+        return None
+    f = rnd.choice(files_)
+    n = name_style(name, style)
+    blocks = []
+    if kind == "chain":
+        h = n + ("_part" if style == "snake" else "Part")
+        call = f"{h}() + 1" if lang != "ruby" else f"{h} + 1"
+        blocks.append(tpl.format(n=h, body="1"))
+        blocks.append(tpl.format(n=n, body=call))
+        expected = [n, h]
+    else:
+        text = tpl.format(n=n, body="0")
+        if kind == "decorated" and deco:
+            text = (deco + " " + text) if lang == "c" else (deco + "\n" + text)
+        blocks.append(text)
+        expected = [n]
+    add = "\n\n".join(blocks)
+    src = f.read_text(errors="ignore").rstrip("\n")
+    if inside:
+        cut = src.rfind("}")
+        if cut < 0:
+            return None
+        src = src[:cut].rstrip("\n") + "\n\n" + add + "\n" + src[cut:]
+    elif lang == "php" and src.rstrip().endswith("?>"):
+        cut = src.rfind("?>")
+        src = src[:cut] + add + "\n" + src[cut:]
+    else:
+        src += "\n\n" + add
+    f.write_text(src + "\n")
+    return expected
 
 
 def unused_names(root):

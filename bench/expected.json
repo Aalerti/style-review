@@ -91,5 +91,76 @@
  ],
  "py-blogicum": [
   "index"
+ ],
+ "fx-python": [
+  "add"
+ ],
+ "fx-javascript": [
+  "add"
+ ],
+ "fx-typescript": [
+  "add"
+ ],
+ "fx-java": [
+  "add"
+ ],
+ "fx-csharp": [
+  "Add"
+ ],
+ "fx-cpp": [
+  "add"
+ ],
+ "fx-c": [],
+ "fx-go": [
+  "Add"
+ ],
+ "fx-rust": [],
+ "fx-kotlin": [
+  "add"
+ ],
+ "fx-swift": [
+  "add"
+ ],
+ "fx-php": [
+  "add"
+ ],
+ "fx-ruby": [
+  "add"
+ ],
+ "fx-dart": [
+  "add"
+ ],
+ "fx-scala": [
+  "add"
+ ],
+ "go-xdrive": [
+  "HasDeviceMAU",
+  "LastHeartbeatFormatted",
+  "ListUsersByProvider",
+  "RecordMAU",
+  "ValidUntilFormatted",
+  "open",
+  "write"
+ ],
+ "rust-tokens": [
+  "count"
+ ],
+ "ts-kronvar-desktop": [
+  "removeProject"
+ ],
+ "java-crash": [
+  "at",
+  "clear",
+  "existsByUser_IdAndPieceIndex",
+  "findAllByOrderByCreatedAtDesc",
+  "findByThemeAndPhaseNot",
+  "findByTournament_IdAndUser_Id",
+  "findByTournament_IdOrderByPointsDesc",
+  "findByUser_IdAndStatus",
+  "findByUser_IdOrderByPieceIndexAsc",
+  "get",
+  "hex",
+  "set",
+  "update"
  ]
 }

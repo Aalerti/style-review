@@ -1,19 +1,202 @@
 [
- {"id": "heating-v1", "lang": "cpp", "path": "/tmp/sr/v1/src", "note": "финальная лаба по отоплению (git HEAD)"},
- {"id": "algorithms-cpp", "lang": "cpp", "path": "~/Projects/ClionProjects/algorithms-cpp"},
- {"id": "oop-cpp-1", "lang": "cpp", "path": "~/Projects/ClionProjects/first_project_oop_course"},
- {"id": "oop-cpp-2", "lang": "cpp", "path": "~/Projects/ClionProjects/second_project_oop_ssu"},
- {"id": "oop-cpp-3", "lang": "cpp", "path": "~/Projects/ClionProjects/third_project_oop_course"},
- {"id": "ssu-labs", "lang": "cpp", "path": "~/Projects/ClionProjects/SSU_laboratory_work"},
- {"id": "cs-lab1-1", "lang": "cs", "path": "~/Projects/RiderProjects/Lab1_1"},
- {"id": "cs-lab1-3", "lang": "cs", "path": "~/Projects/RiderProjects/Lab1_3"},
- {"id": "cs-lab4-3", "lang": "cs", "path": "~/Projects/RiderProjects/Lab4_3"},
- {"id": "cs-lab5", "lang": "cs", "path": "~/Projects/RiderProjects/Lab5Variant6"},
- {"id": "cs-oop", "lang": "cs", "path": "~/Projects/RiderProjects/oop-csharp"},
- {"id": "py-oop-1", "lang": "py", "path": "~/Projects/PycharmProjects/python-oop-first-laboratory"},
- {"id": "py-backend", "lang": "py", "path": "~/Projects/PycharmProjects/python-backend-lab"},
- {"id": "py-ml-edu", "lang": "py", "path": "~/Projects/PycharmProjects/ml-education"},
- {"id": "py-quiver", "lang": "py", "path": "~/Projects/PycharmProjects/quiver-agent-tools"},
- {"id": "py-neoflex", "lang": "py", "path": "~/Projects/PycharmProjects/neoflex-ai-engineering-lab"},
- {"id": "py-blogicum", "lang": "py", "path": "~/Projects/PycharmProjects/blogicum-final"}
+ {
+  "id": "heating-v1",
+  "lang": "cpp",
+  "path": "/tmp/sr/v1/src",
+  "note": "финальная лаба по отоплению (git HEAD)"
+ },
+ {
+  "id": "algorithms-cpp",
+  "lang": "cpp",
+  "path": "~/Projects/ClionProjects/algorithms-cpp"
+ },
+ {
+  "id": "oop-cpp-1",
+  "lang": "cpp",
+  "path": "~/Projects/ClionProjects/first_project_oop_course"
+ },
+ {
+  "id": "oop-cpp-2",
+  "lang": "cpp",
+  "path": "~/Projects/ClionProjects/second_project_oop_ssu"
+ },
+ {
+  "id": "oop-cpp-3",
+  "lang": "cpp",
+  "path": "~/Projects/ClionProjects/third_project_oop_course"
+ },
+ {
+  "id": "ssu-labs",
+  "lang": "cpp",
+  "path": "~/Projects/ClionProjects/SSU_laboratory_work"
+ },
+ {
+  "id": "cs-lab1-1",
+  "lang": "cs",
+  "path": "~/Projects/RiderProjects/Lab1_1"
+ },
+ {
+  "id": "cs-lab1-3",
+  "lang": "cs",
+  "path": "~/Projects/RiderProjects/Lab1_3"
+ },
+ {
+  "id": "cs-lab4-3",
+  "lang": "cs",
+  "path": "~/Projects/RiderProjects/Lab4_3"
+ },
+ {
+  "id": "cs-lab5",
+  "lang": "cs",
+  "path": "~/Projects/RiderProjects/Lab5Variant6"
+ },
+ {
+  "id": "cs-oop",
+  "lang": "cs",
+  "path": "~/Projects/RiderProjects/oop-csharp"
+ },
+ {
+  "id": "py-oop-1",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/python-oop-first-laboratory"
+ },
+ {
+  "id": "py-backend",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/python-backend-lab"
+ },
+ {
+  "id": "py-ml-edu",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/ml-education"
+ },
+ {
+  "id": "py-quiver",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/quiver-agent-tools"
+ },
+ {
+  "id": "py-neoflex",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/neoflex-ai-engineering-lab"
+ },
+ {
+  "id": "py-blogicum",
+  "lang": "py",
+  "path": "~/Projects/PycharmProjects/blogicum-final"
+ },
+ {
+  "id": "fx-python",
+  "lang": "py",
+  "path": "~/Projects/style-review/bench/fixtures/langs/python",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-javascript",
+  "lang": "js",
+  "path": "~/Projects/style-review/bench/fixtures/langs/javascript",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-typescript",
+  "lang": "ts",
+  "path": "~/Projects/style-review/bench/fixtures/langs/typescript",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-java",
+  "lang": "java",
+  "path": "~/Projects/style-review/bench/fixtures/langs/java",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-csharp",
+  "lang": "cs",
+  "path": "~/Projects/style-review/bench/fixtures/langs/csharp",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-cpp",
+  "lang": "cpp",
+  "path": "~/Projects/style-review/bench/fixtures/langs/cpp",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-c",
+  "lang": "c",
+  "path": "~/Projects/style-review/bench/fixtures/langs/c",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-go",
+  "lang": "go",
+  "path": "~/Projects/style-review/bench/fixtures/langs/go",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-rust",
+  "lang": "rust",
+  "path": "~/Projects/style-review/bench/fixtures/langs/rust",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-kotlin",
+  "lang": "kotlin",
+  "path": "~/Projects/style-review/bench/fixtures/langs/kotlin",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-swift",
+  "lang": "swift",
+  "path": "~/Projects/style-review/bench/fixtures/langs/swift",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-php",
+  "lang": "php",
+  "path": "~/Projects/style-review/bench/fixtures/langs/php",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-ruby",
+  "lang": "ruby",
+  "path": "~/Projects/style-review/bench/fixtures/langs/ruby",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-dart",
+  "lang": "dart",
+  "path": "~/Projects/style-review/bench/fixtures/langs/dart",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "fx-scala",
+  "lang": "scala",
+  "path": "~/Projects/style-review/bench/fixtures/langs/scala",
+  "note": "эталонная лаба «библиотека книг», всё используется"
+ },
+ {
+  "id": "go-xdrive",
+  "lang": "go",
+  "path": "~/Projects/tea-xdrive-b2b",
+  "note": "реальный Go-сервис"
+ },
+ {
+  "id": "rust-tokens",
+  "lang": "rust",
+  "path": "~/Projects/ai-tokens-economy",
+  "note": "реальный Rust-проект"
+ },
+ {
+  "id": "ts-kronvar-desktop",
+  "lang": "ts",
+  "path": "~/Projects/kronvar/desktop/src",
+  "note": "реальный TS-фронтенд"
+ },
+ {
+  "id": "java-crash",
+  "lang": "java",
+  "path": "~/dev/Codex/2026-11-18/new-chat/work/crash-source/crash_ballons_backend/src",
+  "note": "реальный Spring-бэкенд, сгенерирован Codex"
+ }
 ]
