@@ -384,9 +384,11 @@ def text_report(name, lines):
     parts1000 = 1000 * len(PART_STRICT.findall(text)) / max(words, 1)
     parens = text.count("(") / total
     enums = sum(1 for _, x in sents if x.count(",") >= 3 and not RELATIVE.search(x.lower())) / total
-    verdict = ai_style_verdict(per1000, avg, short / total, parts1000, parens, enums)
+    bold_leads = sum(1 for l in body if re.match(r"^\s*([-*•]\s*|\d+[.)]\s*)?\*\*[^*]{2,60}\*\*", l))
+    verdict = ai_style_verdict(per1000, avg, short / total, parts1000, parens, enums, bold_leads)
     print(f"  причастий на 1000 слов: {parts1000:.0f}, скобок на предложение: {parens:.2f}, "
-          f"предложений-перечислений: {100 * enums:.0f}%; оценка стиля: {verdict}")
+          f"предложений-перечислений: {100 * enums:.0f}%, абзацев и пунктов с жирным началом: {bold_leads}; "
+          f"оценка стиля: {verdict}")
     flagged.sort(key=lambda x: (-x[0], x[1]))
     if flagged:
         print(f"  предложения, которые стоит упростить ({len(flagged)}, показаны первые 15):")
@@ -395,12 +397,13 @@ def text_report(name, lines):
         print(f"    {Path(name).name}:{ln}  [{'; '.join(tags)}]  {s[:160]}")
 
 
-def ai_style_verdict(per1000, avg_len, short_share, parts1000, parens, enums):
-    """Грубая подсказка, а не детектор авторства. Пороги подобраны на bench/essays (train + holdout-1)."""
+def ai_style_verdict(per1000, avg_len, short_share, parts1000, parens, enums, bold_leads=0):
+    """Грубая подсказка, а не детектор авторства. Пороги подобраны на bench/essays (train + holdout1);
+    признак «жирное начало абзаца» добавлен в раунде 4 до генерации holdout3."""
     points = 2 if per1000 >= 25 else 1 if per1000 >= 15 else 0
     points += 1 if avg_len >= 12 else 0
     points += 1 if short_share < 0.30 else 0
-    points += 1 if parts1000 >= 10 or parens >= 0.07 or enums >= 0.12 else 0
+    points += 1 if parts1000 >= 10 or parens >= 0.07 or enums >= 0.12 or bold_leads >= 5 else 0
     if points >= 3:
         return f"похоже на типичный текст ИИ ({points}/5)"
     if points == 2:
