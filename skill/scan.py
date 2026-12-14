@@ -55,7 +55,7 @@ CODE_PATTERNS = [
     ("комментарий", r"(#|//)\s*(Инициализ|Создаём|Создаем|Определяем|Импорт|Возвращаем|Проходим|Увеличиваем)"),
     ("комментарий", r"(#|//|\*).*\b(robust|comprehensive|elegant|seamless)\b"),
     ("комментарий", r"(#|//|\*).*[🚀✅✨💡📌🔥🎯⚡👉]"),
-    ("комментарий", r"(@brief|@param|@return|@file|@class|<summary>|^\s*///)"),
+    ("комментарий", r"(@brief|@param|@return|@file|@class\b|<summary>|^\s*///)"),
     ("обработка ошибок", r"except Exception( as \w+)?:|except:\s*$"),
     ("обработка ошибок", r"catch\s*\(\s*(\.\.\.|const std::exception\s*&|Exception\s+\w+|std::exception)"),
     ("вывод", r"(print\(|cout\s*<<|cerr\s*<<|Console\.Write\w*\(|console\.(log|error)\().*"
@@ -243,8 +243,8 @@ def declared_name(line, ext, decos=()):
         m = PY_DEF.match(line)
         if not m:
             return None
-        if any(not d.startswith(("@staticmethod", "@classmethod")) for d in decos):
-            return None  # маршрут, фикстура, property, валидатор — вызывает фреймворк
+        if any("." in d or "(" in d for d in decos):
+            return None  # @app.route(...), @pytest.fixture, @field_validator(...) — вызывает фреймворк
         return m.group(1)
     if ext in C_LIKE and not re.match(r"\s*#", line):
         if re.search(r"\b(override|virtual)\b|\boperator\b", line):
@@ -257,7 +257,7 @@ def declared_name(line, ext, decos=()):
 USE = re.compile(r"\b([A-Za-z_]\w*)\s*\(|(\.|->|::|&)\s*([A-Za-z_]\w*)\b"
                  r"|[(,=:\[{]\s*([A-Za-z_]\w*)\s*(?=[,)\]};]|$)")
 # объявление переменной или параметра с таким именем: тогда голое упоминание — это переменная
-VAR_DECL = r"(?:\b[\w:<>,\*&\]\[]+\s+[\*&]?|\bfor\s+|^\s*|,\s*|\(\s*){name}\s*(?:=(?!=)|;|\{{|,|\)|\bin\b|:)"
+VAR_DECL = r"(?:\b(?!return\b|throw\b|case\b|else\b)[\w:<>\*&\]\[]+\s+[\*&]?|^\s*){name}\s*(?:=(?!=)|;|\{{|,|\)|:)"
 # файлы, которые сами не проверяем, но в них бывают ссылки на функции: разметка, конфиги, ноутбуки
 REF_EXT = {".axaml", ".xaml", ".ui", ".html", ".jinja", ".jinja2", ".j2", ".toml", ".cfg", ".ini",
            ".yaml", ".yml", ".json", ".ipynb", ".xml", ".qml", ".vue", ".svelte", ".cmake"}
@@ -281,6 +281,15 @@ def body_end(lines, i, ext):
         if opened and depth <= 0:
             return j + 1
     return None
+
+
+# имена, которые часто есть у типов стандартной библиотеки: вызов obj.size() не доказывает, что вызван наш метод
+COMMON_NAMES = {"value", "size", "count", "index", "find", "clear", "empty", "insert", "erase", "append",
+                "extend", "update", "copy", "sort", "reverse", "length", "contains", "at", "result",
+                "total", "data", "items", "keys", "values", "get", "set", "add", "remove", "push", "pop",
+                "front", "back", "first", "last", "next", "close", "open", "read", "write", "format",
+                "split", "join", "replace", "strip", "lower", "upper", "toString", "Count", "Add",
+                "Remove", "Contains", "Clear", "IndexOf", "Find", "Sort", "Length", "Value", "Insert"}
 
 
 def find_unused(code_files, ref_files=()):
@@ -309,8 +318,14 @@ def find_unused(code_files, ref_files=()):
                 owner[j] = name  # вложенные функции перезапишут внешнюю
         owners[f] = owner
     all_code = "\n".join("\n".join(l) for l in sources.values())
-    varlike = {n for n in decl if re.search(VAR_DECL.format(name=re.escape(n)), all_code, re.M)
-               and not re.search(rf"\b{re.escape(n)}\s*\(", all_code.replace(f"def {n}(", ""))}
+    c_code = "\n".join("\n".join(l) for f, l in sources.items() if f.suffix.lower() != ".py")
+    py_code = "\n".join("\n".join(l) for f, l in sources.items() if f.suffix.lower() == ".py")
+    varlike = set()
+    for n in decl:
+        e = re.escape(n)
+        if (re.search(VAR_DECL.format(name=e), c_code, re.M)
+                or re.search(rf"^\s*{e}\s*(=(?!=)|:)|\bfor\s+{e}\s+in\b|\bdef \w+\([^)]*\b{e}\b", py_code, re.M)):
+            varlike.add(n)
     refs = defaultdict(set)  # имя -> функции, из которых на него ссылаются (None — код вне функций)
     classes = set()
     for f, lines in sources.items():
@@ -328,7 +343,8 @@ def find_unused(code_files, ref_files=()):
                     w = m.group(2)
                     if w not in decl or w == own:
                         continue
-                    if m.group(1) or m.group(3) or (not is_method[w] and w not in varlike):
+                    after_eq = re.search(r"=\s*$", code[:m.start()]) is not None  # f(x=name), y = name
+                    if m.group(1) or m.group(3) or (not is_method[w] and (w not in varlike or after_eq)):
                         found.append(w)
                 found += re.findall(r"[\"']([A-Za-z_]\w*)[\"']", code)  # getattr(obj, "name")
             else:
@@ -358,8 +374,10 @@ def find_unused(code_files, ref_files=()):
             if all(o is not None and (o in dead or o == name) for o in refs[name]):
                 dead.add(name)
                 changed = True
-    unused = [(n, decl[n]) for n in dead]
-    return sorted(unused, key=lambda x: (str(x[1][0][0]), x[1][0][1]))
+    unused = sorted(((n, decl[n]) for n in dead), key=lambda x: (str(x[1][0][0]), x[1][0][1]))
+    doubtful = sorted(((n, decl[n]) for n in decl if n in COMMON_NAMES and n not in dead and n not in skip),
+                      key=lambda x: (str(x[1][0][0]), x[1][0][1]))
+    return unused, doubtful
 
 
 def main():
@@ -389,7 +407,12 @@ def main():
                 if re.search(rx, line, re.I):
                     print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
                     break
-    unused = find_unused(code_files, ref_files)
+    unused, doubtful = find_unused(code_files, ref_files)
+    if doubtful:
+        print("\nПроверь вручную (имя как у метода стандартной библиотеки, ссылки могут быть не на этот метод):")
+        for name, where in doubtful:
+            places = ", ".join(f"{f.name}:{n}" for f, n in where)
+            print(f"  {name}  [проверь вызовы]  {places}")
     if unused:
         print("\nНеиспользуемое (на имя нет ни одной ссылки, кроме объявления; проверь вручную):")
         for name, where in unused:

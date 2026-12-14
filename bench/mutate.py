@@ -124,7 +124,8 @@ def mutate(root, lang, kind, name, rnd):
                     f"\n{ind}def {n}(self):\n{ind}    return self.{helper}().strip()\n")
             insert(f, at, body)
             return [n, helper]
-        insert(f, at, f"\n{ind}def {n}(self):\n{ind}    return str(self).strip()\n")
+        deco = f"{ind}@property\n" if kind == "decorated" else ""
+        insert(f, at, f"\n{deco}{ind}def {n}(self):\n{ind}    return str(self).strip()\n")
         return [n]
     if lang == "cpp":
         targets = cpp_targets(root)
@@ -138,7 +139,8 @@ def mutate(root, lang, kind, name, rnd):
                 out.write(f"\nint {cls}::{helper}() const\n{{\n    return 1;\n}}\n"
                           f"\nint {cls}::{name}() const\n{{\n    return {helper}() + 1;\n}}\n")
             return [name, helper]
-        insert(h, at, f"    int {name}() const;")
+        attr = "[[nodiscard]] " if kind == "decorated" else ""
+        insert(h, at, f"    {attr}int {name}() const;")
         with cpp.open("a") as out:
             out.write(f"\nint {cls}::{name}() const\n{{\n    return 0;\n}}\n")
         return [name]
@@ -153,7 +155,8 @@ def mutate(root, lang, kind, name, rnd):
             insert(f, at, f"\n{ind}private int {helper}()\n{ind}{{\n{ind}    return 1;\n{ind}}}\n"
                           f"\n{ind}public int {n}()\n{ind}{{\n{ind}    return {helper}() + 1;\n{ind}}}")
             return [n, helper]
-        insert(f, at, f"\n{ind}public int {n}()\n{ind}{{\n{ind}    return 0;\n{ind}}}")
+        attr = f"{ind}[Obsolete]\n" if kind == "decorated" else ""
+        insert(f, at, f"\n{attr}{ind}public int {n}()\n{ind}{{\n{ind}    return 0;\n{ind}}}")
         return [n]
     return None
 
@@ -161,7 +164,7 @@ def mutate(root, lang, kind, name, rnd):
 def unused_names(root):
     out = subprocess.run([sys.executable, str(ROOT / "skill" / "scan.py"), str(root)],
                          capture_output=True, text=True).stdout
-    return {l.split()[0] for l in out.splitlines() if "[не вызывается]" in l}
+    return {l.split()[0] for l in out.splitlines() if "[не вызывается]" in l or "[проверь вызовы]" in l}
 
 
 def main():
@@ -185,9 +188,9 @@ def main():
         words = all_words(clean)
         plain = [n for n in PLAIN_NAMES if n not in words and snake(n) not in words]
         colliding = [n for n in COLLIDING_NAMES if n in words or snake(n) in words]
-        kinds = ["plain"] * args.per_case + ["collide", "chain"]
+        kinds = ["plain"] * args.per_case + ["collide", "chain", "decorated"]
         for k, kind in enumerate(kinds):
-            pool = colliding if kind == "collide" else plain
+            pool = colliding if kind == "collide" else [n for n in plain if n != locals().get("name")]
             if not pool:
                 continue
             name = rnd.choice(pool)
@@ -218,6 +221,14 @@ def main():
     print(f"{'язык':5} {'мутация':8} {'найдено':>9} {'новых ложных':>13}")
     for (lang, kind), (h, e, fp) in sorted(summary.items()):
         print(f"{lang:5} {kind:8} {h:>4}/{e:<4} {fp:>13}")
+    expected_path = ROOT / "bench" / "expected.json"
+    if expected_path.exists():
+        expected = json.loads(expected_path.read_text())
+        for r in results:
+            if r["kind"] == "clean" and r["case"] in expected:
+                was, now = set(expected[r["case"]]), set(r["baseline"])
+                if was != now:
+                    print(f"  ИЗМЕНИЛСЯ ЭТАЛОН {r['case']}: пропало {sorted(was - now)}, появилось {sorted(now - was)}")
     for r in results:
         if r["kind"] != "clean" and (len(r["hit"]) < len(r["expected"]) or r["new_false_positives"]):
             print(f"  промах/шум: {r['case']} {r['kind']} ожидали {r['expected']} нашли {r['hit']} "

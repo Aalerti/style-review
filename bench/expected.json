@@ -1,0 +1,95 @@
+{
+ "heating-v1": [
+  "contains"
+ ],
+ "algorithms-cpp": [],
+ "oop-cpp-1": [
+  "addPeople",
+  "find",
+  "getCountry",
+  "getPlotnost",
+  "getSquare",
+  "getYearFound",
+  "insert",
+  "isEmpty",
+  "push",
+  "remove",
+  "setCountry",
+  "setSquare"
+ ],
+ "oop-cpp-2": [
+  "find",
+  "getDiagonal",
+  "insert",
+  "push",
+  "remove"
+ ],
+ "oop-cpp-3": [
+  "find",
+  "findAll",
+  "forEach",
+  "getAge",
+  "getCountry",
+  "getPlotnost",
+  "getPopulation",
+  "getSquare",
+  "getYearFound",
+  "insert",
+  "isEmpty",
+  "isMegapolis",
+  "push",
+  "remove",
+  "removePeople",
+  "setCountry",
+  "setSquare"
+ ],
+ "ssu-labs": [],
+ "cs-lab1-1": [],
+ "cs-lab1-3": [],
+ "cs-lab4-3": [],
+ "cs-lab5": [],
+ "cs-oop": [],
+ "py-oop-1": [
+  "density",
+  "set_country",
+  "set_square"
+ ],
+ "py-backend": [],
+ "py-ml-edu": [
+  "add",
+  "build_inverted_index",
+  "common_elements",
+  "count_labels",
+  "count_matches",
+  "dedupe_keep_order",
+  "describe_run",
+  "filter_blacklisted",
+  "find_pair_with_sum",
+  "first_repeated",
+  "format_metrics",
+  "group_by_field",
+  "group_by_label",
+  "is_anagram",
+  "items",
+  "join_tokens",
+  "merge_split_metrics",
+  "numbered",
+  "print_all",
+  "process_queue",
+  "read_lines",
+  "squares_of_positive",
+  "top_by_accuracy",
+  "top_k_frequent",
+  "validate"
+ ],
+ "py-quiver": [],
+ "py-neoflex": [
+  "catalog_rules",
+  "input_rules",
+  "read",
+  "write"
+ ],
+ "py-blogicum": [
+  "index"
+ ]
+}
