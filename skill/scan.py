@@ -953,6 +953,12 @@ def find_unused_overloads(sources):
     for (cls, name), decls in sigs.items():
         merged[(cls, name)] += decls
     for (cls, name), decls in merged.items():
+        # объявление с параметрами по умолчанию (.h) и определение без них (.cpp) — одна функция:
+        # склеиваем по полному числу параметров, минимум берём наименьший
+        lowest = {}
+        for _, _, lo, hi in decls:
+            lowest[hi] = min(lo, lowest.get(hi, lo))
+        decls = [(f, i, lowest[hi], hi) for f, i, lo, hi in decls]
         arities = {(lo, hi) for _, _, lo, hi in decls}
         if len(arities) < 2:
             continue  # не перегружено
