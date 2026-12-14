@@ -387,7 +387,7 @@ def chart(hist):
                                      ("ложные", lambda h: h["тексты"].get("независимый_набор_простые_ложные_%"))]),
         ("Слайды: найдено вставок", [("найдено", lambda h: h["слайды"]["найдено_всего_%"])]),
     ]
-    W, H, pad_l, pad_r, pad_t, pad_b, gap = 960, 300, 44, 110, 40, 64, 24
+    W, H, pad_l, pad_r, pad_t, pad_b, gap = 1140, 300, 44, 128, 40, 64, 28
     pw = (W - gap * 2) / 3
     n = len(hist)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -404,7 +404,7 @@ def chart(hist):
     colors = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"]
     for pi, (title, series) in enumerate(panels):
         x0 = pi * (pw + gap)
-        left, right, top, bottom = x0 + pad_l, x0 + pw - (pad_r if len(series) > 1 else 40), pad_t, H - pad_b
+        left, right, top, bottom = x0 + pad_l, x0 + pw - pad_r, pad_t, H - pad_b
         out.append(f'<text class="t" x="{x0 + pad_l}" y="22">{html.escape(title)}</text>')
         for v in (0, 50, 100):
             y = bottom - (bottom - top) * v / 100
@@ -415,7 +415,8 @@ def chart(hist):
             return left + (right - left) * (i / (n - 1) if n > 1 else 0.5)
         for i, h in enumerate(hist):
             if i in (0, n - 1) or n <= 6:
-                out.append(f'<text x="{xpos(i):.1f}" y="{bottom + 16}" text-anchor="middle">{h["метка"]}</text>')
+                anchor = "start" if i == 0 else "end" if i == n - 1 else "middle"
+                out.append(f'<text x="{xpos(i):.1f}" y="{bottom + 16}" text-anchor="{anchor}">{h["метка"]}</text>')
         out.append(f'<text x="{(left + right) / 2:.1f}" y="{bottom + 34}" text-anchor="middle">коммиты →</text>')
         labels_y = []
         for si, (label, get) in enumerate(series):
@@ -432,8 +433,8 @@ def chart(hist):
                 if v is None:
                     continue
                 y = bottom - (bottom - top) * v / 100
-                out.append(f'<circle class="pt" cx="{xpos(i):.1f}" cy="{y:.1f}" r="4" fill="{colors[si]}" '
-                           f'stroke="var(--surface)" stroke-width="2"><title>{html.escape(h["метка"])} '
+                out.append(f'<circle class="pt" cx="{xpos(i):.1f}" cy="{y:.1f}" r="3.5" fill="{colors[si]}" '
+                           f'stroke="none"><title>{html.escape(h["метка"])} '
                            f'{html.escape(h["коммит"][:70])}: {label} {v:g}%</title></circle>')
             lx, lv = pts[-1]
             ly = bottom - (bottom - top) * lv / 100
