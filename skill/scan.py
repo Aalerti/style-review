@@ -79,7 +79,7 @@ CODE_PATTERNS = [
     ("лишнее", r"^\s*(from typing import|import logging|import argparse|from argparse|import click|import typer)\b"),
     ("лишнее", r"^\s*(from abc import|from dataclasses import|from enum import|from functools import)"),
     ("лишнее", r"\b(os\.getenv|os\.environ|load_dotenv|configparser|process\.env|System\.getenv|Environment\.GetEnvironmentVariable|std::env::var)\b"),
-    ("лишнее", r"\[\[nodiscard\]\]|\bnoexcept\b|\bstd::(make_unique|make_shared|optional|variant)\b"),
+    ("лишнее", r"\[\[nodiscard\]\]|\bnoexcept\b"),
     ("лишнее", r"\b(require\(['\"](yargs|commander|winston|chalk)|from ['\"](yargs|commander|winston|chalk)['\"]|import (picocli|org\.slf4j|java\.util\.logging)|\b(clap|log|env_logger|tracing)::|import (\"flag\"|\"log\"))"),
 ]
 
@@ -371,8 +371,11 @@ def slide_report(name, lines):
     if not slides:
         return
     words = [sum(len(x.split()) for x in body) for _, body in slides]
-    print(f"{name}: слайдов {len(slides)}, слов на слайд в среднем {sum(words) / len(slides):.0f}, "
+    avg_words = sum(words) / len(slides)
+    print(f"{name}: слайдов {len(slides)}, слов на слайд в среднем {avg_words:.0f} (ориентир — до 20), "
           f"максимум {max(words)}")
+    if avg_words > 25:
+        print("  [слайды]  слайды перегружены текстом: оставь тезисы, остальное — в речь докладчика")
     numbered = sum(1 for _, body in slides if body and re.match(r"^0[1-9]\b", body[0]))
     if numbered >= 2:
         print(f"  [слайды]  декоративная нумерация 01/02/03 на {numbered} слайдах — убери")
@@ -395,7 +398,7 @@ def slide_report(name, lines):
 
 def text_report(name, lines):
     body = [l for l in lines if not l.startswith("=== слайд")]
-    sents = sentences(body)
+    sents = sentences(lines)
     if not sents:
         return
     lens, flagged, cats = [], [], defaultdict(int)
