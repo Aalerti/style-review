@@ -301,7 +301,11 @@ RELATIVE = re.compile(r"\b(котор\w+|поскольку|так как|бла
 
 
 def sentences(lines):
-    """Предложения текста с номером строки начала. Заголовки, код и таблицы пропускаются."""
+    """Предложения текста с номером строки начала. Заголовки, код и таблицы пропускаются.
+    В слайдах (=== слайд N ===) каждая строка — отдельная фраза."""
+    if any(l.startswith("=== слайд") for l in lines):
+        return [(i, l.strip()) for i, l in enumerate(lines, 1)
+                if not l.startswith("=== слайд") and len(l.split()) >= 3 and not CODE_LINE.search(l)]
     out, buf, start, in_code = [], [], 0, False
     for i, line in enumerate(lines, 1):
         t = line.strip()
@@ -351,6 +355,44 @@ def analyze_sentence(s):
     return n, score, reasons, found
 
 
+CODE_LINE = re.compile(r"[;{}]\s*$|^\s*(def|class|import|from|return|for|if)\b.*[:(]|\w+\(.*\)|=\s*\S|^\s*[\w.]+\s*=")
+
+
+def slide_report(name, lines):
+    """Статистика по слайдам pptx: слова, пункты, пустые и перегруженные слайды."""
+    slides, cur = [], None
+    for l in lines:
+        m = re.match(r"=== слайд (\d+) ===", l)
+        if m:
+            cur = [int(m.group(1)), []]
+            slides.append(cur)
+        elif cur is not None and l.strip() and not CODE_LINE.search(l):
+            cur[1].append(l.strip())
+    if not slides:
+        return
+    words = [sum(len(x.split()) for x in body) for _, body in slides]
+    print(f"{name}: слайдов {len(slides)}, слов на слайд в среднем {sum(words) / len(slides):.0f}, "
+          f"максимум {max(words)}")
+    numbered = sum(1 for _, body in slides if body and re.match(r"^0[1-9]\b", body[0]))
+    if numbered >= 2:
+        print(f"  [слайды]  декоративная нумерация 01/02/03 на {numbered} слайдах — убери")
+    for n, body in slides:
+        w = sum(len(x.split()) for x in body)
+        issues = []
+        if w > 60:
+            issues.append(f"{w} слов — это текст для чтения, а не слайд")
+        if len(body) > 7:
+            issues.append(f"{len(body)} строк/пунктов")
+        if len(body) <= 1 and n not in (1, len(slides)):
+            issues.append("только заголовок")
+        if any(re.search(r"[🚀✅✨💡📌🔥🎯⚡👉📊🧠🔍📈]", x) for x in body):
+            issues.append("эмодзи")
+        if body and re.match(r"(?i)^(спасибо за внимание|вопросы\??|thank you)", body[-1]) and len(body) <= 2:
+            issues.append("пустой слайд «Спасибо за внимание» — можно убрать")
+        if issues:
+            print(f"    слайд {n}: {'; '.join(issues)}  ({(body[0] if body else '')[:60]})")
+
+
 def text_report(name, lines):
     body = [l for l in lines if not l.startswith("=== слайд")]
     sents = sentences(body)
@@ -375,16 +417,26 @@ def text_report(name, lines):
     per1000 = 1000 * sum(cats.values()) / max(words, 1)
     bullets = sum(1 for l in body if re.match(r"^\s*([-•*]|\d+[.)])\s", l))
     bold = sum(l.count("**") // 2 for l in body)
-    print(f"{name}: предложений {total}, слов {words}, в среднем {avg:.0f} слов в предложении, "
-          f"коротких (≤8) {100 * short // total}%, длинных (>25) {100 * long_ // total}%, "
-          f"от первого лица {first_person}, пунктов списка {bullets}, жирных {bold}")
-    print(f"  шаблонных конструкций: {sum(cats.values())} ({per1000:.0f} на 1000 слов): "
-          + ", ".join(f"{k} {v}" for k, v in sorted(cats.items(), key=lambda x: -x[1])))
+    slides = any(l.startswith("=== слайд") for l in lines)
+    if slides:
+        print(f"  шаблонных конструкций в тексте слайдов: {sum(cats.values())}")
+    else:
+        print(f"{name}: предложений {total}, слов {words}, в среднем {avg:.0f} слов в предложении, "
+              f"коротких (≤8) {100 * short // total}%, длинных (>25) {100 * long_ // total}%, "
+              f"от первого лица {first_person}, пунктов списка {bullets}, жирных {bold}")
+        print(f"  шаблонных конструкций: {sum(cats.values())} ({per1000:.0f} на 1000 слов): "
+              + ", ".join(f"{k} {v}" for k, v in sorted(cats.items(), key=lambda x: -x[1])))
     text = " ".join(x for _, x in sents).lower()
     parts1000 = 1000 * len(PART_STRICT.findall(text)) / max(words, 1)
     parens = text.count("(") / total
     enums = sum(1 for _, x in sents if x.count(",") >= 3 and not RELATIVE.search(x.lower())) / total
     bold_leads = sum(1 for l in body if re.match(r"^\s*([-*•]\s*|\d+[.)]\s*)?\*\*[^*]{2,60}\*\*", l))
+    if any(l.startswith("=== слайд") for l in lines):
+        flagged.sort(key=lambda x: (-x[0], x[1]))
+        for score, ln, s, reasons, found in flagged[:10]:
+            tags = reasons + [f"«{frag}»" for _, frag, _ in found]
+            print(f"    {Path(name).name}:{ln}  [{'; '.join(tags)}]  {s[:160]}")
+        return
     complex_share = sum(1 for sc, _, _, r, _ in flagged if r) / total
     simplicity = simplicity_verdict(avg, long_ / total, complex_share)
     template = template_verdict(per1000, bold_leads, cats.get("парная связка", 0))
@@ -941,6 +993,8 @@ def main():
             code_stats(str(f), lines, ext)
             patterns = CODE_PATTERNS
         else:
+            if ext == ".pptx":
+                slide_report(str(f), lines)
             text_report(str(f), lines)
             patterns = TEXT_PATTERNS
         for i, line in enumerate(lines, 1):
