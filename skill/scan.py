@@ -1033,6 +1033,120 @@ def find_unused_overloads(sources):
     return out
 
 
+TIMELINE_EXT = CODE_EXT | TEXT_EXT | {".docx", ".pptx", ".json", ".cmake"}
+
+
+def skipped(parts):
+    return bool(SKIP_DIRS & set(parts)) or any(p.startswith(SKIP_DIR_PREFIX) for p in parts) or "vendor" in parts \
+        or "assets" in parts or "external" in parts
+
+
+def timeline_entries(arg):
+    """(имя, время) для файлов работы: из zip — время внутри архива, из папки — время изменения файла."""
+    import datetime
+    p = Path(arg).expanduser()
+    out = []
+    if p.suffix.lower() == ".zip" and p.is_file():
+        with zipfile.ZipFile(p) as z:
+            for info in z.infolist():
+                parts = Path(info.filename).parts
+                if info.is_dir() or skipped(parts) or Path(info.filename).suffix.lower() not in TIMELINE_EXT:
+                    continue
+                out.append((info.filename, datetime.datetime(*info.date_time)))
+    elif p.is_dir():
+        for f in files([p]):
+            if f.suffix.lower() in TIMELINE_EXT and not skipped(f.relative_to(p).parts):
+                out.append((str(f.relative_to(p)), datetime.datetime.fromtimestamp(f.stat().st_mtime)))
+    return out
+
+
+def timeline_report(args):
+    """Время создания файлов и коммитов: много файлов в одну минуту или весь код одним коммитом — признак ИИ-агента."""
+    def in_git(a):
+        p = Path(a).expanduser()
+        d = p if p.is_dir() else p.parent
+        return subprocess.run(["git", "-C", str(d), "rev-parse"], capture_output=True).returncode == 0
+
+    git_args = [a for a in args if not str(a).lower().endswith(".zip") and in_git(a)]
+    # в git-репозитории время файлов — это время checkout/pull, а не написания: смотрим только коммиты
+    entries = [e for a in args if a not in git_args for e in timeline_entries(a)]
+    lines = []
+    if git_args:
+        lines.append("  репозиторий git: время файлов не смотрим (это время выгрузки), анализ — по коммитам")
+    if len(entries) >= 4:
+        by_minute = defaultdict(list)
+        for name, t in entries:
+            by_minute[t.replace(second=0, microsecond=0)].append(name)
+        groups = sorted(by_minute.items(), key=lambda x: -len(x[1]))
+        top = len(groups[0][1])
+        if len(groups) == 1:
+            lines.append(f"  все {len(entries)} файлов с одним временем ({groups[0][0]:%d.%m.%Y %H:%M}) — похоже на копию "
+                         f"или распаковку; по времени файлов выводов не сделать")
+        else:
+            batched = sum(len(v) for _, v in groups if len(v) >= 3)
+            lines.append(f"  файлов: {len(entries)}, разных минут: {len(groups)}; в «пачках» по 3+ файла в одну минуту — "
+                         f"{batched} ({100 * batched // len(entries)}%)")
+            for t, names in groups:
+                if len(names) >= 3:
+                    short = ", ".join(Path(n).name for n in sorted(names)[:6]) + (" …" if len(names) > 6 else "")
+                    lines.append(f"    {t:%d.%m.%Y %H:%M} — {len(names)} файлов: {short}")
+            if top >= 5 or batched >= len(entries) // 2:
+                lines.append("  [время]  много файлов сохранено одновременно — так пишет ИИ-агент, а не человек "
+                             "(оговорка: то же бывает после копирования части проекта; сверь с историей коммитов)")
+    for a in git_args:
+        p = Path(a).expanduser()
+        repo = p if p.is_dir() else p.parent
+        log = subprocess.run(["git", "-C", str(repo), "log", "--reverse", "--format=@%at|%s", "--shortstat", "--", "."],
+                             capture_output=True, text=True).stdout
+        commits = []
+        for block in log.split("@")[1:]:
+            head, _, rest = block.partition("\n")
+            ts, _, subject = head.partition("|")
+            ins = re.search(r"(\d+) insertion", rest)
+            commits.append((int(ts), subject.strip(), int(ins.group(1)) if ins else 0))
+        if not commits:
+            continue
+        import datetime
+        total = sum(c[2] for c in commits) or 1
+        biggest = max(commits, key=lambda c: c[2])
+        span_h = (commits[-1][0] - commits[0][0]) / 3600
+        lines.append(f"  git: коммитов {len(commits)}, от первого до последнего {span_h:.1f} ч; самый большой коммит — "
+                     f"{biggest[2]} строк ({100 * biggest[2] // total}% всех добавленных) «{biggest[1][:60]}»")
+        quick = [(a_, b_) for a_, b_ in zip(commits, commits[1:]) if b_[0] - a_[0] < 120 and b_[2] >= 100]
+        if (biggest[2] >= 300 and biggest[2] / total >= 0.7) or (biggest[2] >= 1000 and biggest[2] / total >= 0.5):
+            lines.append(f"  [время]  {100 * biggest[2] // total}% кода пришло одним коммитом — проект не писался постепенно")
+        if quick:
+            lines.append(f"  [время]  {len(quick)} раз(а) по 100+ строк меньше чем через 2 минуты после предыдущего "
+                         f"коммита — человек так быстро не пишет")
+        if len(commits) >= 3 and span_h < 1 and total >= 300:
+            lines.append("  [время]  вся история — меньше часа на 300+ строк")
+        lines.append("    " + "; ".join(f"{datetime.datetime.fromtimestamp(t):%d.%m %H:%M} +{n}" for t, _, n in commits[-8:]))
+        break
+    if lines:
+        print("\nВремя создания файлов и коммитов:")
+        print("\n".join(lines))
+
+
+def unpack_zips(args):
+    """zip-архив работы распаковываем во временную папку (без бинарных файлов) и проверяем как папку."""
+    import tempfile
+    out = []
+    for a in args:
+        p = Path(a).expanduser()
+        if p.suffix.lower() == ".zip" and p.is_file():
+            tmp = Path(tempfile.mkdtemp(prefix="style-review-"))
+            with zipfile.ZipFile(p) as z:
+                for info in z.infolist():
+                    ext = Path(info.filename).suffix.lower()
+                    if not info.is_dir() and (ext in CODE_EXT or ext in TEXT_EXT or ext in REF_EXT
+                                              or ext in {".docx", ".pptx", ".pdf"}) and info.file_size < 2_000_000:
+                        z.extract(info, tmp)
+            out.append(str(tmp))
+        else:
+            out.append(a)
+    return out
+
+
 SHOW_ALL = False
 
 
@@ -1043,14 +1157,17 @@ def main():
         SHOW_ALL = True
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    raw_args = sys.argv[1:]
+    paths = unpack_zips(raw_args)
     code_files, ref_files = [], []
-    for f in files(sys.argv[1:]):
+    for f in files(paths):
         if f.suffix.lower() in REF_EXT:
             ref_files.append(f)
         if EXTRA_FILES.match(f.name) or "tests" in f.parts:
             print(f"  {f}  [лишний файл?]  проверь, требует ли его задание")
         lines, kind = extract(f)
-        if lines is None:
+        if lines is None or f.name in ("CMakeLists.txt", "requirements.txt") or "LICENSE" in f.name.upper() \
+                or f.name.endswith(("-OFL.txt", "OFL.txt")):
             continue
         ext = f.suffix.lower()
         if kind == "code":
@@ -1069,6 +1186,7 @@ def main():
                 if re.search(rx, line, re.I):
                     print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
                     break
+    timeline_report(raw_args)
     unused, doubtful = find_unused(code_files, ref_files)
     sources = {f: f.read_text(errors="ignore").splitlines() for f in code_files}
     overloads = find_unused_overloads(sources)
