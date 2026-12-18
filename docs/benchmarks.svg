@@ -9,20 +9,21 @@
 <line class="g" x1="44.0" x2="233.33333333333331" y1="40.0" y2="40.0"/>
 <text x="38.0" y="44.0" text-anchor="end">100%</text>
 <text x="44.0" y="252" text-anchor="start">d8d4ce0</text>
-<text x="233.3" y="252" text-anchor="end">7fcc3b1</text>
+<text x="233.3" y="252" text-anchor="end">6153f6d</text>
 <text x="138.7" y="270" text-anchor="middle">коммиты →</text>
-<path d="M44.0,116.0 L65.0,101.7 L86.1,101.7 L107.1,90.6 L128.1,90.6 L149.2,90.6 L170.2,41.6 L191.3,41.6 L212.3,41.6 L233.3,41.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M44.0,116.0 L62.9,101.7 L81.9,101.7 L100.8,90.6 L119.7,90.6 L138.7,90.6 L157.6,41.6 L176.5,41.6 L195.5,41.6 L214.4,41.6 L233.3,40.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="44.0" cy="116.0" r="3.5" fill="var(--s1)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: найдено 61.2%</title></circle>
-<circle class="pt" cx="65.0" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: найдено 68.5%</title></circle>
-<circle class="pt" cx="86.1" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: найдено 68.5%</title></circle>
-<circle class="pt" cx="107.1" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: найдено 74.2%</title></circle>
-<circle class="pt" cx="128.1" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: найдено 74.2%</title></circle>
-<circle class="pt" cx="149.2" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): найдено 74.2%</title></circle>
-<circle class="pt" cx="170.2" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: найдено 99.2%</title></circle>
-<circle class="pt" cx="191.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: найдено 99.2%</title></circle>
-<circle class="pt" cx="212.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: найдено 99.2%</title></circle>
-<circle class="pt" cx="233.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: найдено 99.2%</title></circle>
-<text x="241.3" y="45.6">найдено 99.2%</text>
+<circle class="pt" cx="62.9" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: найдено 68.5%</title></circle>
+<circle class="pt" cx="81.9" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: найдено 68.5%</title></circle>
+<circle class="pt" cx="100.8" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: найдено 74.2%</title></circle>
+<circle class="pt" cx="119.7" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: найдено 74.2%</title></circle>
+<circle class="pt" cx="138.7" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): найдено 74.2%</title></circle>
+<circle class="pt" cx="157.6" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: найдено 99.2%</title></circle>
+<circle class="pt" cx="176.5" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: найдено 99.2%</title></circle>
+<circle class="pt" cx="195.5" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: найдено 99.2%</title></circle>
+<circle class="pt" cx="214.4" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: найдено 99.2%</title></circle>
+<circle class="pt" cx="233.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: найдено 99.6%</title></circle>
+<text x="241.3" y="44.8">найдено 99.6%</text>
 <text class="t" x="433.3333333333333" y="22">Тексты: найдено ИИ-фраз</text>
 <line class="g" x1="433.3333333333333" x2="622.6666666666666" y1="236.0" y2="236.0"/>
 <text x="427.3333333333333" y="240.0" text-anchor="end">0%</text>
@@ -31,56 +32,60 @@
 <line class="g" x1="433.3333333333333" x2="622.6666666666666" y1="40.0" y2="40.0"/>
 <text x="427.3333333333333" y="44.0" text-anchor="end">100%</text>
 <text x="433.3" y="252" text-anchor="start">d8d4ce0</text>
-<text x="622.7" y="252" text-anchor="end">7fcc3b1</text>
+<text x="622.7" y="252" text-anchor="end">6153f6d</text>
 <text x="528.0" y="270" text-anchor="middle">коммиты →</text>
-<path d="M433.3,172.1 L454.4,172.1 L475.4,172.1 L496.4,40.0 L517.5,40.0 L538.5,40.0 L559.6,40.0 L580.6,40.0 L601.6,40.0 L622.7,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M433.3,172.1 L452.3,172.1 L471.2,172.1 L490.1,40.0 L509.1,40.0 L528.0,40.0 L546.9,40.0 L565.9,40.0 L584.8,40.0 L603.7,40.0 L622.7,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: в словаре 32.6%</title></circle>
-<circle class="pt" cx="454.4" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: в словаре 32.6%</title></circle>
-<circle class="pt" cx="475.4" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: в словаре 32.6%</title></circle>
-<circle class="pt" cx="496.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: в словаре 100%</title></circle>
-<circle class="pt" cx="517.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: в словаре 100%</title></circle>
-<circle class="pt" cx="538.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): в словаре 100%</title></circle>
-<circle class="pt" cx="559.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: в словаре 100%</title></circle>
-<circle class="pt" cx="580.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: в словаре 100%</title></circle>
-<circle class="pt" cx="601.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: в словаре 100%</title></circle>
-<circle class="pt" cx="622.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: в словаре 100%</title></circle>
-<path d="M433.3,236.0 L454.4,236.0 L475.4,236.0 L496.4,236.0 L517.5,236.0 L538.5,236.0 L559.6,236.0 L580.6,236.0 L601.6,236.0 L622.7,236.0" fill="none" stroke="var(--s2)" stroke-width="2"/>
+<circle class="pt" cx="452.3" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: в словаре 32.6%</title></circle>
+<circle class="pt" cx="471.2" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: в словаре 32.6%</title></circle>
+<circle class="pt" cx="490.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: в словаре 100%</title></circle>
+<circle class="pt" cx="509.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: в словаре 100%</title></circle>
+<circle class="pt" cx="528.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): в словаре 100%</title></circle>
+<circle class="pt" cx="546.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: в словаре 100%</title></circle>
+<circle class="pt" cx="565.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: в словаре 100%</title></circle>
+<circle class="pt" cx="584.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: в словаре 100%</title></circle>
+<circle class="pt" cx="603.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: в словаре 100%</title></circle>
+<circle class="pt" cx="622.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: в словаре 100%</title></circle>
+<path d="M433.3,236.0 L452.3,236.0 L471.2,236.0 L490.1,236.0 L509.1,236.0 L528.0,236.0 L546.9,236.0 L565.9,236.0 L584.8,236.0 L603.7,236.0 L622.7,236.0" fill="none" stroke="var(--s2)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: вне словаря 0%</title></circle>
-<circle class="pt" cx="454.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: вне словаря 0%</title></circle>
-<circle class="pt" cx="475.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: вне словаря 0%</title></circle>
-<circle class="pt" cx="496.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: вне словаря 0%</title></circle>
-<circle class="pt" cx="517.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: вне словаря 0%</title></circle>
-<circle class="pt" cx="538.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): вне словаря 0%</title></circle>
-<circle class="pt" cx="559.6" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: вне словаря 0%</title></circle>
-<circle class="pt" cx="580.6" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: вне словаря 0%</title></circle>
-<circle class="pt" cx="601.6" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: вне словаря 0%</title></circle>
-<circle class="pt" cx="622.7" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: вне словаря 0%</title></circle>
-<path d="M433.3,206.6 L454.4,206.6 L475.4,206.6 L496.4,157.6 L517.5,157.6 L538.5,157.6 L559.6,157.6 L580.6,157.6 L601.6,157.6 L622.7,157.6" fill="none" stroke="var(--s3)" stroke-width="2"/>
+<circle class="pt" cx="452.3" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: вне словаря 0%</title></circle>
+<circle class="pt" cx="471.2" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: вне словаря 0%</title></circle>
+<circle class="pt" cx="490.1" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: вне словаря 0%</title></circle>
+<circle class="pt" cx="509.1" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: вне словаря 0%</title></circle>
+<circle class="pt" cx="528.0" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): вне словаря 0%</title></circle>
+<circle class="pt" cx="546.9" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: вне словаря 0%</title></circle>
+<circle class="pt" cx="565.9" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: вне словаря 0%</title></circle>
+<circle class="pt" cx="584.8" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: вне словаря 0%</title></circle>
+<circle class="pt" cx="603.7" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: вне словаря 0%</title></circle>
+<circle class="pt" cx="622.7" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: вне словаря 0%</title></circle>
+<path d="M433.3,206.6 L452.3,206.6 L471.2,206.6 L490.1,157.6 L509.1,157.6 L528.0,157.6 L546.9,157.6 L565.9,157.6 L584.8,157.6 L603.7,157.6 L622.7,147.8" fill="none" stroke="var(--s3)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="206.6" r="3.5" fill="var(--s3)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: независимый 15%</title></circle>
-<circle class="pt" cx="454.4" cy="206.6" r="3.5" fill="var(--s3)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: независимый 15%</title></circle>
-<circle class="pt" cx="475.4" cy="206.6" r="3.5" fill="var(--s3)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: независимый 15%</title></circle>
-<circle class="pt" cx="496.4" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: независимый 40%</title></circle>
-<circle class="pt" cx="517.5" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: независимый 40%</title></circle>
-<circle class="pt" cx="538.5" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): независимый 40%</title></circle>
-<circle class="pt" cx="559.6" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: независимый 40%</title></circle>
-<circle class="pt" cx="580.6" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: независимый 40%</title></circle>
-<circle class="pt" cx="601.6" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: независимый 40%</title></circle>
-<circle class="pt" cx="622.7" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: независимый 40%</title></circle>
-<path d="M433.3,236.0 L454.4,236.0 L475.4,236.0 L496.4,236.0 L517.5,236.0 L538.5,236.0 L559.6,236.0 L580.6,236.0 L601.6,236.0 L622.7,236.0" fill="none" stroke="var(--s4)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle class="pt" cx="452.3" cy="206.6" r="3.5" fill="var(--s3)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: независимый 15%</title></circle>
+<circle class="pt" cx="471.2" cy="206.6" r="3.5" fill="var(--s3)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: независимый 15%</title></circle>
+<circle class="pt" cx="490.1" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: независимый 40%</title></circle>
+<circle class="pt" cx="509.1" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: независимый 40%</title></circle>
+<circle class="pt" cx="528.0" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): независимый 40%</title></circle>
+<circle class="pt" cx="546.9" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: независимый 40%</title></circle>
+<circle class="pt" cx="565.9" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: независимый 40%</title></circle>
+<circle class="pt" cx="584.8" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: независимый 40%</title></circle>
+<circle class="pt" cx="603.7" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: независимый 40%</title></circle>
+<circle class="pt" cx="622.7" cy="147.8" r="3.5" fill="var(--s3)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: независимый 45%</title></circle>
+<path d="M433.3,236.0 L452.3,236.0 L471.2,236.0 L490.1,236.0 L509.1,236.0 L528.0,236.0 L546.9,236.0 L565.9,236.0 L584.8,236.0 L603.7,236.0 L622.7,231.1" fill="none" stroke="var(--s4)" stroke-width="2" stroke-dasharray="5 4"/>
 <circle class="pt" cx="433.3" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: ложные 0%</title></circle>
-<circle class="pt" cx="454.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: ложные 0%</title></circle>
-<circle class="pt" cx="475.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: ложные 0%</title></circle>
-<circle class="pt" cx="496.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: ложные 0%</title></circle>
-<circle class="pt" cx="517.5" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: ложные 0%</title></circle>
-<circle class="pt" cx="538.5" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): ложные 0%</title></circle>
-<circle class="pt" cx="559.6" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: ложные 0%</title></circle>
-<circle class="pt" cx="580.6" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: ложные 0%</title></circle>
-<circle class="pt" cx="601.6" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: ложные 0%</title></circle>
-<circle class="pt" cx="622.7" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: ложные 0%</title></circle>
+<circle class="pt" cx="452.3" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: ложные 0%</title></circle>
+<circle class="pt" cx="471.2" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: ложные 0%</title></circle>
+<circle class="pt" cx="490.1" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: ложные 0%</title></circle>
+<circle class="pt" cx="509.1" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: ложные 0%</title></circle>
+<circle class="pt" cx="528.0" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): ложные 0%</title></circle>
+<circle class="pt" cx="546.9" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: ложные 0%</title></circle>
+<circle class="pt" cx="565.9" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: ложные 0%</title></circle>
+<circle class="pt" cx="584.8" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: ложные 0%</title></circle>
+<circle class="pt" cx="603.7" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: ложные 0%</title></circle>
+<circle class="pt" cx="622.7" cy="231.1" r="3.5" fill="var(--s4)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: ложные 2.5%</title></circle>
 <text x="630.7" y="44.0">в словаре 100%</text>
-<text x="630.7" y="161.6">независимый 40%</text>
-<text x="630.7" y="240.0">вне словаря 0%</text>
-<text x="630.7" y="254.0">ложные 0%</text>
+<text x="630.7" y="151.8">независимый 45%</text>
+<text x="630.7" y="235.1">ложные 2.5%</text>
+<text x="630.7" y="249.1">вне словаря 0%</text>
 <text class="t" x="822.6666666666666" y="22">Слайды: найдено вставок</text>
 <line class="g" x1="822.6666666666666" x2="1012.0" y1="236.0" y2="236.0"/>
 <text x="816.6666666666666" y="240.0" text-anchor="end">0%</text>
@@ -89,19 +94,20 @@
 <line class="g" x1="822.6666666666666" x2="1012.0" y1="40.0" y2="40.0"/>
 <text x="816.6666666666666" y="44.0" text-anchor="end">100%</text>
 <text x="822.7" y="252" text-anchor="start">d8d4ce0</text>
-<text x="1012.0" y="252" text-anchor="end">7fcc3b1</text>
+<text x="1012.0" y="252" text-anchor="end">6153f6d</text>
 <text x="917.3" y="270" text-anchor="middle">коммиты →</text>
-<path d="M822.7,89.0 L843.7,89.0 L864.7,89.0 L885.8,89.0 L906.8,89.0 L927.9,89.0 L948.9,89.0 L969.9,40.0 L991.0,40.0 L1012.0,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M822.7,89.0 L841.6,89.0 L860.5,89.0 L879.5,89.0 L898.4,89.0 L917.3,89.0 L936.3,89.0 L955.2,40.0 L974.1,40.0 L993.1,40.0 L1012.0,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="822.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>d8d4ce0 Скилл style-review, бенчмарк и исследование, раунд 1: найдено 75%</title></circle>
-<circle class="pt" cx="843.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: найдено 75%</title></circle>
-<circle class="pt" cx="864.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: найдено 75%</title></circle>
-<circle class="pt" cx="885.8" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: найдено 75%</title></circle>
-<circle class="pt" cx="906.8" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: найдено 75%</title></circle>
-<circle class="pt" cx="927.9" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): найдено 75%</title></circle>
-<circle class="pt" cx="948.9" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: найдено 75%</title></circle>
-<circle class="pt" cx="969.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: найдено 100%</title></circle>
-<circle class="pt" cx="991.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: найдено 100%</title></circle>
-<circle class="pt" cx="1012.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: найдено 100%</title></circle>
+<circle class="pt" cx="841.6" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>d624c6f Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; этало: найдено 75%</title></circle>
+<circle class="pt" cx="860.5" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>dc62158 Раунд 2: проверка агентом на мутантах, правки сканера и бенчмарка: найдено 75%</title></circle>
+<circle class="pt" cx="879.5" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>bd666a2 Раунд 3: анализ текста по предложениям, 15 языков в детекторе неисполь: найдено 75%</title></circle>
+<circle class="pt" cx="898.4" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>11e9ee3 Раунд 3: отчёт, переписывание рефератов, правки по тесту: найдено 75%</title></circle>
+<circle class="pt" cx="917.3" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>f147328 Гипотеза раунда 4: жирное начало абзацев в оценке стиля (до holdout3): найдено 75%</title></circle>
+<circle class="pt" cx="936.3" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>29f03e3 Раунд 4: поля только на запись, недостижимый код, перегрузки, меньше ш: найдено 75%</title></circle>
+<circle class="pt" cx="955.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>bdedbfc Слайды: разбор по слайдам; правила экономии токенов в SKILL.md: найдено 100%</title></circle>
+<circle class="pt" cx="974.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6b2aa05 Раунд 4: отчёт, корпус презентаций, ТЗ лабы «Город», план раунда 5: найдено 100%</title></circle>
+<circle class="pt" cx="993.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7fcc3b1 Перегрузки: объявление с параметрами по умолчанию и определение — одна: найдено 100%</title></circle>
+<circle class="pt" cx="1012.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6153f6d Тексты: сложность предложения по частям с глаголом, а не по запятым: найдено 100%</title></circle>
 <text x="1020.0" y="44.0">найдено 100%</text>
 <text x="44" y="292">Наведите на точку — коммит и значение. Пунктир — ложные срабатывания (чем ниже, тем лучше).</text>
 </svg>
