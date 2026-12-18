@@ -1288,6 +1288,67 @@ def compare_report(current_args, previous_args):
     print("  оговорка: почерк меняется с опытом и от задачи; один выброс — повод спросить автора, а не вывод")
 
 
+# Нестандартные настройки сборки: (что это, регулярка, для какой части лабы это может быть нужно)
+BUILD_FILES = re.compile(r"^(CMakeLists\.txt|.*\.cmake|CMakePresets\.json|Makefile|.*\.vcxproj|meson\.build|"
+                         r"pyproject\.toml|setup\.py|setup\.cfg|package\.json|tsconfig\.json|build\.gradle(\.kts)?|"
+                         r"pom\.xml|Cargo\.toml|go\.mod|Dockerfile|docker-compose\.ya?ml|.*\.csproj|.*\.sln)$", re.I)
+BUILD_SETTINGS = [
+    ("генераторные выражения CMake", r"\$<", "настройка под конфигурацию Debug/Release; обычно нужна только для "
+                                            "статической сборки под MSVC"),
+    ("статическая линковка / статический рантайм", r"MultiThreaded|-static\b|-static-libgcc|-static-libstdc\+\+|"
+                                                   r"BUILD_SHARED_LIBS\s+OFF|/MT\b",
+     "нужна, если ТЗ требует «один EXE без установки» или запуск на чужом компьютере"),
+    ("своя точка входа или подсистема окна", r"/ENTRY:|/SUBSYSTEM:|WIN32_EXECUTABLE|-mwindows",
+     "нужна, если у программы окно без консоли (GUI под Windows)"),
+    ("загрузка зависимостей при сборке", r"FetchContent|ExternalProject_Add|find_package\(|vcpkg|conan",
+     "нужна, если лаба использует внешнюю библиотеку (например, для графики)"),
+    ("ветки под разные ОС и компиляторы", r"\bif\s*\(\s*(?:WIN32|APPLE|UNIX|MSVC|MINGW|CMAKE_SYSTEM_NAME)",
+     "нужны, если сдавать на одной ОС, а собирать на другой, или ТЗ требует кроссплатформенность"),
+    ("встраивание файлов и ресурсов", r"configure_file|add_custom_command|\.rc\b|EmbedFiles|xxd|bin2c|"
+                                      r"target_sources\([^)]*\.rc",
+     "нужно для одного EXE со шрифтом/иконкой/лицензиями; лицензии — если используются чужие библиотеки"),
+    ("оптимизация и инструменты компилятора", r"-O3|-march=|-flto|INTERPROCEDURAL_OPTIMIZATION|-fsanitize|"
+                                              r"/GL\b|/LTCG",
+     "редко нужно в лабе; бывает, если ТЗ про производительность"),
+    ("пресеты и профили сборки", r'"configurePresets"|"buildPresets"|<Configuration>.*Release',
+     "удобство IDE; для сдачи обычно не нужно, если преподаватель не собирает проект сам"),
+    ("CI, контейнеры, линтеры", r"^\s*(FROM|RUN)\s|runs-on:|pre-commit|\[tool\.(ruff|black|mypy|pytest)\]|"
+                                r'"(eslint|prettier|jest|vitest)"',
+     "нужно, только если ТЗ требует автосборку, тесты или единый стиль"),
+]
+
+
+def build_report(paths):
+    """Нестандартные настройки сборки — КАНДИДАТЫ на лишнее. Решение — только после сверки с ТЗ и кодом."""
+    hits = defaultdict(list)
+    for root in paths:
+        root_p = Path(root).expanduser()
+        for f in files([root_p]):
+            rel = f.relative_to(root_p).parts if root_p.is_dir() else (f.name,)
+            if skipped(rel) or not BUILD_FILES.match(f.name):
+                continue
+            for i, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
+                if line.strip().startswith("#") and f.suffix.lower() not in (".rc",):
+                    continue
+                if re.search(r"configure_file\([^)]*\.(txt|csv|json|dat|xml)\b[^)]*COPYONLY", line, re.I):
+                    continue  # копия входного файла рядом с программой — обычное дело для лабы
+                for name, rx, reason in BUILD_SETTINGS:
+                    if re.search(rx, line):
+                        hits[name].append((f.name, i, line.strip()[:90]))
+                        break
+    if not hits:
+        return
+    print("\nНастройки сборки (потенциально лишние — сначала проверь, не нужны ли для какой-то части лабы):")
+    for name, rx, reason in BUILD_SETTINGS:
+        if name not in hits:
+            continue
+        places = hits[name]
+        print(f"  {name}: {len(places)} ({', '.join(f'{fn}:{n}' for fn, n, _ in places[:3])}"
+              f"{' …' if len(places) > 3 else ''})")
+        print(f"    может быть нужно: {reason}")
+        print(f"    пример: {places[0][2]}")
+
+
 TIMELINE_EXT = CODE_EXT | TEXT_EXT | {".docx", ".pptx", ".json", ".cmake"}
 
 
@@ -1460,6 +1521,7 @@ def main():
                     print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
                     break
     timeline_report(raw_args)
+    build_report(paths)
     topics_report(code_files, passed_topics)
     if previous:
         compare_report(raw_args, previous)
