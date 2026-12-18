@@ -820,6 +820,18 @@ def find_write_only_fields(sources, ref_texts=()):
                              r"[\w:<>,\[\]\*&\?\.]+\s+[\*&]?(\w+)\s*(?:=[^=]|;|\{)", code)
                 if m and m.group(1) not in KEYWORDS:
                     cand[m.group(1)].append((f, i))
+    # локальные переменные в .c/.cpp (с отступом, с типом и инициализацией): file, name
+    shadowed = set()
+    for f, lines in sources.items():
+        if f.suffix.lower() in CPP_SOURCE:
+            for l in lines:
+                m = re.match(r"^\s+(?:const\s+)?[A-Za-z_][\w:<>]*\s*[&*]?\s+(\w+)\s*(?:=[^=]|\{|\()", l)
+                name = m.group(1) if m else None
+                if name in cand and not re.search(r"\b(return|else|case)\b", l):
+                    owners = {class_of(fd, sources[fd], i) for fd, i in cand[name]} - {None}
+                    text = "\n".join(lines)
+                    if owners and not any(re.search(rf"\b{re.escape(o)}::", text) for o in owners):
+                        shadowed.add((f, name))  # в файле нет методов класса-владельца — значит, это локальная
     out = []
     for name, where in cand.items():
         if len(name) < 3 or name.startswith("_") and len(name) < 4 or name in ref_words or name in ruby_readers:
@@ -836,7 +848,7 @@ def find_write_only_fields(sources, ref_texts=()):
                     if not re.search(rf"(?:self\.|this\.|this->|\$this->|@)\b{e}\b", rest):
                         continue
                     code = rest
-                for m in re.finditer(rf"(?<![\w$])(\$this->|this->|this\.|self\.|@|\.|->)?{e}\b(?!\s*\()", code):
+                for m in re.finditer(rf"(?:(\$this->|this->|this\.|self\.|@|\.|->)|(?<![\w$.>@])){e}\b(?!\s*\()", code):
                     after = code[m.end():]
                     before = code[:m.start()]
                     if re.match(r"\s*(=(?!=)|\+=|-=)", after):
@@ -845,6 +857,8 @@ def find_write_only_fields(sources, ref_texts=()):
                         continue  # list.append(...) — тоже запись
                     if not m.group(1) and LANG.get(ext) not in CALL_REF:
                         continue  # в Python/JS/PHP/Ruby поле читают только через self./this./@
+                    if not m.group(1) and (f, name) in shadowed:
+                        continue  # в этом файле есть локальная переменная с тем же именем — это она
                     if not m.group(1) and re.search(r"[(,]\s*(const\s+)?[\w:<>]+\s*[&*]?\s*$", before):
                         continue  # параметр функции с тем же именем
                     if re.match(r"\s*[:,]\s*$|^\s*$", before) and re.match(r"\s*[({]", after):
