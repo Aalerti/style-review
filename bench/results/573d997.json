@@ -1,6 +1,6 @@
 {
- "метка": "143c231",
- "коммит": "Бенчмарк: метрики простоты не затираются",
+ "метка": "573d997",
+ "коммит": "feat(mcp): add stdio MCP server with review, get_instructions, get_fix_prompt_template and style_review prompt",
  "дата": "2026-12-18",
  "код": {
   "найдено_всего_%": 99.6,

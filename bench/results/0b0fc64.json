@@ -1,6 +1,6 @@
 {
- "метка": "d624c6f",
- "коммит": "Сканер: декораторы, функции-аргументы, раздел «Проверь вручную»; эталон бенчмарка",
+ "метка": "0b0fc64",
+ "коммит": "feat(scan): handle decorators and functions passed as arguments, add \"check manually\" section and benchmark baseline",
  "дата": "2026-12-14",
  "код": {
   "найдено_всего_%": 68.5,

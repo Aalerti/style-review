@@ -1,6 +1,6 @@
 {
- "метка": "5829ff5",
- "коммит": "MCP-сервер style-review (stdio, без зависимостей): review, get_instructions, get_fix_prompt_template, промпт style_review; проверен с Codex",
+ "метка": "26722e1",
+ "коммит": "feat(scan): add file and commit timing and direct zip input; stop parsing CMakeLists.txt as text",
  "дата": "2026-12-18",
  "код": {
   "найдено_всего_%": 99.6,
