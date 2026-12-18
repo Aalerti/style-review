@@ -230,6 +230,64 @@ def read_pptx(p):
     return lines
 
 
+GENERATORS = re.compile(r"(?i)pptxgenjs|python-docx|python-pptx|un-named|docx4j|officegen|openpyxl|aspose|pandoc|"
+                        r"reportlab|docxtemplater|html-docx|docx\.js|phpword|phpoffice|apache poi|npoi|marp|slidev|gamma|"
+                        r"beautiful\.ai|tome|chatgpt|openai|anthropic|claude|gemini|copilot")
+
+
+def doc_metadata(p):
+    """Метаданные docx/pptx: кто и когда создал, сколько правили. Возвращает строки отчёта."""
+    import datetime
+    try:
+        with zipfile.ZipFile(p) as z:
+            names = set(z.namelist())
+            core = z.read("docProps/core.xml").decode("utf8", "ignore") if "docProps/core.xml" in names else ""
+            app = z.read("docProps/app.xml").decode("utf8", "ignore") if "docProps/app.xml" in names else ""
+    except (zipfile.BadZipFile, KeyError):
+        return []
+
+    def tag(xml, name):
+        m = re.search(rf"<[\w:]*{name}[^>]*>([^<]*)<", xml)
+        return html.unescape(m.group(1).strip()) if m else ""
+
+    creator, editor = tag(core, "creator"), tag(core, "lastModifiedBy")
+    created, modified = tag(core, "created"), tag(core, "modified")
+    revision, total = tag(core, "revision"), tag(app, "TotalTime")
+    application = tag(app, "Application")
+    words = tag(app, "Words")
+    out = [f"  метаданные: автор «{creator or '—'}», последний редактор «{editor or '—'}», программа «{application or '—'}», "
+           f"создан {created or '—'}, изменён {modified or '—'}, ревизий {revision or '—'}, "
+           f"время правки {total or '—'} мин"]
+    flags = []
+    gen = [v for v in (creator, editor, application) if v and GENERATORS.search(v)]
+    if gen:
+        flags.append(f"файл сделан программой или сервисом, а не набран в редакторе: «{gen[0]}»")
+    if not app:
+        flags.append("нет docProps/app.xml — Word и PowerPoint его всегда пишут, библиотеки часто нет")
+
+    def parse(t):
+        try:
+            return datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    c, m = parse(created), parse(modified)
+    if c and m and abs((m - c).total_seconds()) < 60 and (revision in ("", "0", "1")):
+        flags.append("создан и последний раз изменён в одну минуту, ревизия одна — документ не правили")
+    body_words = int(words) if words.isdigit() and int(words) > 0 else None
+    if total.isdigit() and body_words and body_words >= 300:
+        minutes = int(total)
+        if minutes == 0:
+            flags.append(f"время правки 0 минут при {body_words} словах")
+        elif body_words / minutes > 60:
+            flags.append(f"{body_words} слов за {minutes} мин правки — больше 60 слов в минуту, вставлено, а не набрано")
+    for f_ in flags:
+        out.append(f"  [метаданные]  {f_}")
+    if flags:
+        out.append("  оговорка: так же выглядят файлы после экспорта из Google Docs, конвертации или «Сохранить как» в "
+                   "другой программе — спроси, как делался файл")
+    return out
+
+
 def read_pdf(p):
     out = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True)
     return out.stdout.splitlines()
@@ -1033,6 +1091,203 @@ def find_unused_overloads(sources):
     return out
 
 
+# Приёмы по темам курса: (тема, языки, регулярка). Названия тем — те, что пишут в программах курсов.
+TOPICS = [
+    ("классы", "*", r"^\s*(?:export\s+|public\s+|abstract\s+|data\s+|final\s+)*(?:class|struct)\s+\w+"),
+    ("наследование", "*", r"\bclass\s+\w+\s*(?:\(\s*[A-Z]\w*|:\s*(?:public|private|protected)?\s*\w|extends\b|:\s*\w+\s*\{)"),
+    ("интерфейсы и абстрактные классы", "*", r"\binterface\s+\w+|\babstract\s+class\b|\(ABC\)|\)\s*(?:const\s*)?=\s*0\s*;|\btrait\s+\w+|\bprotocol\s+\w+"),
+    ("виртуальные функции и переопределение", "*", r"\bvirtual\b|\boverride\b|@Override"),
+    ("перегрузка операторов", "*", r"\boperator\s*[^\w\s(]{1,3}\s*\(|def __(add|sub|mul|eq|lt|gt|le|ge|ne|len|getitem|iter|call)__"),
+    ("шаблоны и обобщения (generics)", "*", r"\btemplate\s*<|\b(?:class|interface|struct|fn|func|fun)\s+\w+\s*<\s*[A-Z]\w*|\bTypeVar\b|\bGeneric\["),
+    ("исключения", "*", r"\b(?:try|catch|throw|raise|except|rescue|finally)\b"),
+    ("лямбды и замыкания", "cpp", r"(?:^|[=(,\s])\[[=&\w, ]*\]\s*\([^)]*\)\s*(?:mutable\s*)?(?:->\s*[\w:<>]+\s*)?\{"),
+    ("лямбды и замыкания", "python", r"\blambda\b"),
+    ("лямбды и замыкания", "js", r"=>"),
+    ("лямбды и замыкания", "csharp", r"=>"),
+    ("лямбды и замыкания", "scala", r"=>"),
+    ("лямбды и замыкания", "java", r"->"),
+    ("лямбды и замыкания", "kotlin", r"\{\s*[\w, ]+->|\bit\b"),
+    ("лямбды и замыкания", "rust", r"\|[\w, :&]*\|\s*[{\w]"),
+    ("лямбды и замыкания", "go", r"\bfunc\s*\("),
+    ("контейнеры стандартной библиотеки", "*", r"\bstd::(?:vector|map|set|unordered_map|unordered_set|deque|list|array|queue|stack)\b|\b(?:ArrayList|HashMap|HashSet|LinkedList|Dictionary|List<)|\bdefaultdict\b|\bdeque\b|\bCounter\b"),
+    ("алгоритмы стандартной библиотеки", "*", r"\bstd::(?:sort|find|find_if|transform|accumulate|count_if|remove_if|for_each|max_element|min_element|any_of|all_of)\b|\.stream\(\)|\.Where\(|\.Select\(|\bitertools\b|\bfunctools\b"),
+    ("итераторы и генераторы", "*", r"\.begin\(\)|\biterator\b|\byield\b|__iter__|__next__|\bIterator<"),
+    ("умные указатели и управление памятью", "*", r"\bstd::(?:unique_ptr|shared_ptr|weak_ptr|make_unique|make_shared)\b|\bnew\s+\w+\s*\[|\bdelete\s+\w|\bdelete\s*\[\]|\bmalloc\(|\bfree\("),
+    ("перемещение (move-семантика)", "cpp", r"\bstd::move\b|\bstd::forward\b|\b[\w:<>]+&&\s+\w+"),
+    ("std::optional / variant / any", "cpp", r"\bstd::(?:optional|variant|any|nullopt|visit)\b"),
+    ("constexpr и вычисления на этапе компиляции", "cpp", r"\bconstexpr\b|\bconsteval\b|\bstatic_assert\b"),
+    ("пространства имён", "*", r"^\s*namespace\s+\w+|\bpackage\s+[\w.]+;"),
+    ("многопоточность", "*", r"\bstd::(?:thread|mutex|atomic|lock_guard|unique_lock|async|future|condition_variable)\b|\bthreading\b|\bThread\(|\bgo\s+\w+\(|\bsynchronized\b|\bExecutorService\b"),
+    ("асинхронность", "*", r"\basync\b|\bawait\b|\bPromise\b|\bcoroutine\b|\bsuspend\s+fun\b"),
+    ("работа с файлами", "*", r"\bstd::(?:ifstream|ofstream|fstream|filesystem)\b|\bopen\(|\bFile(?:Reader|Writer|InputStream)?\b|\bfs\.\w+\("),
+    ("случайные числа", "*", r"\bstd::(?:mt19937|random_device|uniform_\w+_distribution|normal_distribution|discrete_distribution|seed_seq)\b|\bimport random\b|\bRandom\("),
+    ("время и даты", "*", r"\bstd::chrono\b|\bdatetime\b|\bLocalDate\b|\bDateTime\b"),
+    ("регулярные выражения", "*", r"\bstd::regex\b|\bimport re\b|\bRegex\b|\bPattern\.compile\b"),
+    ("декораторы", "python", r"^\s*@\w+"),
+    ("dataclass и аннотации типов", "python", r"@dataclass|\bfrom typing import\b|->\s*[\w\[\], |]+:"),
+    ("контекстные менеджеры", "python", r"\bwith\s+[\w.(]|__enter__|__exit__|@contextmanager"),
+    ("списковые выражения", "python", r"\[[^\[\]]+\bfor\b[^\[\]]+\bin\b[^\[\]]+\]"),
+    ("графика и GUI", "*", r"#include\s*[<\"](?:raylib|SFML|SDL|QtWidgets|GL/)|\bimport (?:tkinter|pygame|PyQt\d|PySide\d)\b|\bjavax\.swing\b|\bSystem\.Windows\b|\bAvalonia\b"),
+    ("платформенный код (WinAPI, #ifdef)", "*", r"#\s*ifdef\s+_WIN32|#include\s*<windows\.h>|\bHWND\b|\bsys\.platform\b"),
+]
+
+
+def topics_report(code_files, passed=None):
+    """Какие приёмы языка есть в работе. passed — список пройденных тем: всё вне него помечается."""
+    found = defaultdict(list)
+    for f in code_files:
+        if is_test_file(f):
+            continue
+        ext = f.suffix.lower()
+        lang = LANG.get(ext)
+        fam = "cpp" if lang in ("c", "cpp") else lang
+        lines = f.read_text(errors="ignore").splitlines()
+        strings = in_text_block(lines, ext)
+        for i, line in enumerate(lines, 1):
+            if is_comment(line, ext) or i in strings:
+                continue
+            code = strip_line_comment(line, ext)
+            for name, langs, rx in TOPICS:
+                if langs != "*" and langs != fam:
+                    continue
+                if re.search(rx, code):
+                    found[name].append((f.name, i))
+    if not found:
+        return
+    print("\nПриёмы по темам (сверь с пройденными темами курса; передай их сканеру: --topics \"тема, тема\"):")
+    def stems(t):
+        return {w[:4] for w in re.findall(r"[а-яёa-z]+", t.lower()) if len(w) >= 4}
+    passed_s = [stems(t) for t in passed] if passed else None
+    seen = set()
+    for name, _, _ in TOPICS:
+        if name not in found or name in seen:
+            continue
+        seen.add(name)
+        places = found[name]
+        where = ", ".join(f"{fn}:{n}" for fn, n in places[:3]) + (" …" if len(places) > 3 else "")
+        mark = ""
+        if passed_s is not None and not any(p & stems(name) for p in passed_s):
+            mark = "  [уровень]  этой темы нет в списке пройденных"
+        print(f"  {name}: {len(places)} раз ({where}){mark}")
+
+
+def work_files(path):
+    """Файлы одной работы (папка, файл или zip): код и тексты, без тестов, библиотек и ассетов."""
+    p = unpack_zips([path])[0]
+    root = Path(p).expanduser()
+    out = []
+    for f in files([root]):
+        rel = f.relative_to(root).parts if root.is_dir() else (f.name,)
+        if skipped(rel) or is_test_file(f):
+            continue
+        if f.suffix.lower() in CODE_EXT or f.suffix.lower() in TEXT_EXT | {".docx", ".pptx"}:
+            out.append(f)
+    return out
+
+
+def code_fingerprint(code_files):
+    """Почерк кода: числа, по которым одна работа автора похожа на другую."""
+    lines_total = comments = this_uses = long_lines = checks = 0
+    func_lengths, ident_lengths, snake, camel = [], [], 0, 0
+    topics = set()
+    for f in code_files:
+        ext = f.suffix.lower()
+        if ext not in CODE_EXT:
+            continue
+        lines = f.read_text(errors="ignore").splitlines()
+        fam = "cpp" if LANG.get(ext) in ("c", "cpp") else LANG.get(ext)
+        for i, line in enumerate(lines, 1):
+            if not line.strip():
+                continue
+            lines_total += 1
+            if is_comment(line, ext):
+                comments += 1
+                continue
+            code = strip_line_comment(line, ext)
+            this_uses += len(re.findall(r"\bthis->|\bthis\.|\bself\.|\$this->", code))
+            long_lines += len(line) > 100
+            checks += bool(re.search(r"\b(throw|raise)\b|\bif\s*\(?\s*!?\s*\w+.*(?:==\s*(?:null|nullptr|None)|is None|<\s*0)", code))
+            name = declared_name(line, ext)
+            if name:
+                end = body_end(lines, i, ext)
+                if end:
+                    func_lengths.append(end - i)
+                ident_lengths.append(len(name))
+                if "_" in name.strip("_"):
+                    snake += 1
+                elif re.search(r"[a-z][A-Z]", name):
+                    camel += 1
+            for tname, langs, rx in TOPICS:
+                if (langs == "*" or langs == fam) and re.search(rx, code):
+                    topics.add(tname)
+    if not lines_total:
+        return None
+    med = lambda xs: sorted(xs)[len(xs) // 2] if xs else 0
+    return {
+        "строк кода": lines_total,
+        "средняя длина функции, строк": round(sum(func_lengths) / len(func_lengths), 1) if func_lengths else 0,
+        "медианная длина функции, строк": med(func_lengths),
+        "комментариев, %": round(100 * comments / lines_total, 1),
+        "this->/self. на 100 строк": round(100 * this_uses / lines_total, 1),
+        "строк длиннее 100 символов, %": round(100 * long_lines / lines_total, 1),
+        "проверок и исключений на 100 строк": round(100 * checks / lines_total, 1),
+        "средняя длина имени функции": round(sum(ident_lengths) / len(ident_lengths), 1) if ident_lengths else 0,
+        "имена snake_case, %": round(100 * snake / max(snake + camel, 1)),
+        "_темы": topics,
+    }
+
+
+def text_fingerprint(text_files):
+    sents = []
+    for f in text_files:
+        lines, kind = extract(f)
+        if lines and kind == "text":
+            sents += [x for _, x in sentences(lines)]
+    if len(sents) < 10:
+        return None
+    lens = [len(re.findall(r"[А-Яа-яЁёA-Za-z-]+", x)) for x in sents]
+    words = sum(lens)
+    cons = sum(len(re.findall(rx, x, re.I)) for x in sents for _, rx, _ in CONSTRUCTIONS)
+    return {
+        "предложений": len(sents),
+        "средняя длина предложения": round(words / len(sents), 1),
+        "коротких предложений (до 8 слов), %": round(100 * sum(1 for n in lens if n <= 8) / len(sents)),
+        "шаблонных конструкций на 1000 слов": round(1000 * cons / max(words, 1)),
+        "причастий на 1000 слов": round(1000 * len(PART_STRICT.findall(" ".join(sents).lower())) / max(words, 1)),
+    }
+
+
+def compare_report(current_args, previous_args):
+    """Сравнение почерка работы с прошлыми работами того же автора."""
+    cur = [f for a in current_args for f in work_files(a)]
+    prev_sets = [(a, work_files(a)) for a in previous_args]
+    print("\nСравнение с прошлыми работами автора:")
+    for kind, fp in (("код", code_fingerprint), ("текст", text_fingerprint)):
+        now = fp(cur)
+        before = [(Path(a).name, fp(fs)) for a, fs in prev_sets]
+        before = [(n, b) for n, b in before if b]
+        if not now or not before:
+            continue
+        print(f"  {kind}: эта работа против {len(before)} прошлых ({', '.join(n for n, _ in before)})")
+        for key, value in now.items():
+            if key.startswith("_") or key in ("строк кода", "предложений"):
+                continue
+            olds = [b[key] for _, b in before]
+            lo, hi = min(olds), max(olds)
+            span = max(hi - lo, 0.15 * max(abs(hi), abs(lo), 1))
+            mark = ""
+            if value > hi + span or value < lo - span:
+                mark = "  [почерк]  резко выбивается из прошлых работ"
+            rng = f"{lo:g}" if lo == hi else f"{lo:g}–{hi:g}"
+            print(f"    {key}: было {rng}, сейчас {value:g}{mark}")
+        if kind == "код":
+            old_topics = set().union(*(b["_темы"] for _, b in before))
+            new = sorted(now["_темы"] - old_topics)
+            if new:
+                print(f"    [почерк]  приёмы, которых не было ни в одной прошлой работе: {', '.join(new)}")
+    print("  оговорка: почерк меняется с опытом и от задачи; один выброс — повод спросить автора, а не вывод")
+
+
 TIMELINE_EXT = CODE_EXT | TEXT_EXT | {".docx", ".pptx", ".json", ".cmake"}
 
 
@@ -1157,6 +1412,21 @@ def main():
         SHOW_ALL = True
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    passed_topics = None
+    if "--topics" in sys.argv:  # пройденные темы курса через запятую
+        k = sys.argv.index("--topics")
+        passed_topics = [t.strip() for t in sys.argv[k + 1].split(",") if t.strip()]
+        del sys.argv[k:k + 2]
+    previous = []
+    if "--compare" in sys.argv:  # прошлые работы автора: --compare путь [путь …] -- текущая работа
+        k = sys.argv.index("--compare")
+        rest = sys.argv[k + 1:]
+        if "--" in rest:
+            previous = rest[:rest.index("--")]
+            del sys.argv[k:k + 2 + rest.index("--")]
+        else:
+            previous = rest[:-1]
+            del sys.argv[k:k + len(rest)]
     raw_args = sys.argv[1:]
     paths = unpack_zips(raw_args)
     code_files, ref_files = [], []
@@ -1175,6 +1445,9 @@ def main():
             code_stats(str(f), lines, ext)
             patterns = CODE_PATTERNS
         else:
+            if ext in (".docx", ".pptx"):
+                for row in doc_metadata(f):
+                    print(row)
             if ext == ".pptx":
                 slide_report(str(f), lines)
             text_report(str(f), lines)
@@ -1187,6 +1460,9 @@ def main():
                     print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
                     break
     timeline_report(raw_args)
+    topics_report(code_files, passed_topics)
+    if previous:
+        compare_report(raw_args, previous)
     unused, doubtful = find_unused(code_files, ref_files)
     sources = {f: f.read_text(errors="ignore").splitlines() for f in code_files}
     overloads = find_unused_overloads(sources)
