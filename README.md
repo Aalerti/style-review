@@ -1,54 +1,45 @@
 # style-review
 
-Скилл для ИИ-агентов любых провайдеров (формат Agent Skills / `SKILL.md`): проверяет учебную работу — код, реферат, презентацию — и выдаёт отчёт:
+[English](README.en.md)
 
-- что из ТЗ выполнено, что нет;
-- что написано сверх ТЗ и можно удалить;
-- какие функции и методы нигде не вызываются (включая цепочки мёртвых вызовов);
-- шаблонные «нейросетевые» места в тексте, коде и слайдах и как их переписать;
-- вопросы для самопроверки перед защитой;
-- **готовый промпт для другого ИИ-агента**, который исправит все найденные проблемы (шаблон — `skill/fix-prompt.md`, примеры — `bench/fix-examples/`).
+Скилл для ИИ-агентов. Он проверяет учебную работу: код, реферат или презентацию. Показывает, что сделано сверх задания, что не используется и где текст похож на ответ нейросети. В конце даёт промпт, по которому другой агент всё исправит.
+
+Цель — студент сдаёт работу, которую понимает и может защитить.
+
+## Что ищет
+
+- Код на 15 языках: лишнее по ТЗ, неиспользуемые функции и поля, недостижимый код, шаблонные комментарии, приёмы выше уровня курса, лишние настройки сборки.
+- Текст: длинные предложения, канцелярит, штампы, фразы без фактов.
+- Слайды: много текста, нумерация 01/02, пустой слайд «Спасибо за внимание».
+- Следы агента: файлы сохранены в одну минуту, почти весь код пришёл одним коммитом, docx или pptx собран программой.
+- Почерк: работа сильно отличается от прошлых работ автора.
 
 ## Установка
 
 ```sh
-./install.sh
+git clone https://github.com/Aalerti/style-review && cd style-review && ./install.sh
 ```
 
-Ставит скилл симлинком в две папки:
+Скилл появится в Codex, Gemini CLI, OpenCode, Cursor (`~/.agents/skills`) и Claude Code (`~/.claude/skills`). Нужен только Python 3.
 
-| Папка | Кто читает |
-|---|---|
-| `~/.agents/skills/style-review` | Codex (GPT), Gemini CLI, OpenCode, Cursor, GitHub Copilot и другие агенты со стандартом Agent Skills |
-| `~/.claude/skills/style-review` | Claude Code |
+## Как пользоваться
 
-Для одного проекта: `./install.sh --project <папка>`.
+Напишите агенту:
 
-Дальше в агенте: «проверь лабу ~/path, вот ТЗ ~/task.pdf» (в Codex можно явно: `$style-review`).
+> Проверь лабу ~/lab.zip, вот ТЗ ~/task.pdf
 
-**Веб-чаты без инструментов** (ChatGPT, Gemini, Claude.ai): вставьте `dist/style-review-chat.md` первым сообщением, затем пришлите работу и ТЗ. Без `scan.py` проверка идёт по чек-листам — она медленнее и менее точна в поиске неиспользуемого кода. Файл собирается из `skill/` командой `python3 tools/build_chat.py`.
+Агент вернёт отчёт и промпт для исправления.
 
-Механическую часть можно запустить отдельно (нужен только Python 3):
+Сканер можно запустить и без агента:
 
 ```sh
-python3 skill/scan.py <файл или папка>
+python3 skill/scan.py lab.zip
+python3 skill/scan.py --topics "классы, исключения" --compare old_lab -- new_lab
 ```
 
-## MCP
+- Веб-чаты (ChatGPT, Gemini): вставьте `dist/style-review-chat.md` первым сообщением.
+- MCP: `python3 skill/mcp_server.py`, настройка клиентов — в [docs/MCP.md](docs/MCP.md).
 
-`skill/mcp_server.py` — MCP-сервер (stdio, только стандартная библиотека Python 3). Инструменты: `review(path, compare?, topics?, all_sentences?)`, `get_instructions()`, `get_fix_prompt_template()`; промпт `style_review(path, task?)`. Ниже `<repo>` — путь к этому репозиторию.
+## Точность
 
-| Клиент | Как подключить |
-|---|---|
-| Claude Code | `claude mcp add style-review -- python3 <repo>/skill/mcp_server.py` |
-| Claude Desktop | `claude_desktop_config.json` → `"mcpServers": {"style-review": {"command": "python3", "args": ["<repo>/skill/mcp_server.py"]}}` |
-| Codex CLI (GPT) | `~/.codex/config.toml` → `[mcp_servers.style_review]` `command = "python3"` `args = ["<repo>/skill/mcp_server.py"]` |
-| Gemini CLI | `~/.gemini/settings.json` → `"mcpServers": {"style-review": {"command": "python3", "args": ["<repo>/skill/mcp_server.py"]}}` |
-| OpenCode | `opencode.json` → `"mcp": {"style-review": {"type": "local", "command": ["python3", "<repo>/skill/mcp_server.py"]}}` |
-| Cursor / VS Code | `.cursor/mcp.json` / `.vscode/mcp.json` → `"mcpServers"` (`"servers"` в VS Code) с той же командой |
-
-Проверено вживую с Codex CLI (GPT): клиент сам вызвал `get_instructions` и `review`. Инструменты помечены `readOnlyHint` — сервер ничего не меняет на диске (кроме временной папки при распаковке zip). Веб-версии ChatGPT и Claude.ai подключают только удалённые MCP-серверы по HTTP — такой режим пока не сделан; для них есть `dist/style-review-chat.md`.
-
-## Качество
-
-Как меряем и что получилось — в [docs/research](docs/research), план — в [docs/PLAN.md](docs/PLAN.md).
+Проценты по коду, текстам и слайдам — в [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Признаки ИИ — повод задать студенту вопрос, а не доказательство.
