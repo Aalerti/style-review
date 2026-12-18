@@ -162,8 +162,16 @@ def text_bench(scan_py):
         simple = essay_files("-simple")
         verdict = {}
         if holdout_ai:
-            v_ai = [re.search(r"шаблонность — (\w+)", scan(p, scan_py)) for p in holdout_ai]
-            v_simple = [re.search(r"шаблонность — (\w+)", scan(p, scan_py)) for p in simple]
+            outs_ai = [scan(p, scan_py) for p in holdout_ai]
+            outs_simple = [scan(p, scan_py) for p in simple]
+            v_ai = [re.search(r"шаблонность — (\w+)", o) for o in outs_ai]
+            v_simple = [re.search(r"шаблонность — (\w+)", o) for o in outs_simple]
+            s_ai = [re.search(r"простота — ([^;]+);", o) for o in outs_ai]
+            s_simple = [re.search(r"простота — ([^;]+);", o) for o in outs_simple]
+            if all(s_ai):
+                verdict["ИИ_рефераты_не_простые_%"] = pct(sum(m.group(1) != "простой" for m in s_ai), len(s_ai))
+                verdict["простые_тяжёлые_%"] = pct(sum(bool(m) and m.group(1).startswith("тяж") for m in s_simple),
+                                                     len(simple))
             if all(v_ai):
                 verdict = {
                     "ИИ_рефераты_шаблонность_средняя_или_высокая_%": pct(
@@ -354,6 +362,12 @@ def report():
             f"{fmt(cur['тексты']['ИИ_рефераты_шаблонность_средняя_или_высокая_%'])}% |",
             f"| Тексты | простые рефераты с шаблонностью «высокая» | "
             f"{fmt(cur['тексты']['простые_с_высокой_шаблонностью_%'])}% |",
+        ]
+    if "ИИ_рефераты_не_простые_%" in cur["тексты"]:
+        lines += [
+            f"| Тексты | ИИ-рефераты (контрольные) с простотой «средний/тяжёлый» | "
+            f"{fmt(cur['тексты']['ИИ_рефераты_не_простые_%'])}% |",
+            f"| Тексты | простые рефераты с простотой «тяжёлый» | {fmt(cur['тексты']['простые_тяжёлые_%'])}% |",
         ]
     lines.append(f"| Слайды | найдено вставок | **{fmt(cur['слайды']['найдено_всего_%'])}%** |")
     for k, v in cur["слайды"]["по_видам_%"].items():
