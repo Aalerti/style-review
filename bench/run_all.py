@@ -173,7 +173,7 @@ def text_bench(scan_py):
                 verdict["простые_тяжёлые_%"] = pct(sum(bool(m) and m.group(1).startswith("тяж") for m in s_simple),
                                                      len(simple))
             if all(v_ai):
-                verdict = {
+                verdict |= {
                     "ИИ_рефераты_шаблонность_средняя_или_высокая_%": pct(
                         sum(v.group(1) in ("средняя", "высокая") for v in v_ai), len(v_ai)),
                     "простые_с_высокой_шаблонностью_%": pct(
