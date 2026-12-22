@@ -309,13 +309,15 @@ def latex_to_text(lines):
             continue
         opened = re.findall(r"\\begin\{(\w+)\*?\}", t)
         closed = re.findall(r"\\end\{(\w+)\*?\}", t)
-        if any(e in LATEX_SKIP_ENVS for e in opened):
-            skip += sum(e in LATEX_SKIP_ENVS for e in opened)
+        is_skip = lambda e: e in LATEX_SKIP_ENVS or re.search(r"(?i)prompt|code|listing|json|console|terminal|output|shell", e)
+        if any(is_skip(e) for e in opened):
+            skip += sum(bool(is_skip(e)) for e in opened)
         if not in_doc or skip or "&" in t and "\\\\" in t:
-            skip -= sum(e in LATEX_SKIP_ENVS for e in closed)
+            skip -= sum(bool(is_skip(e)) for e in closed)
             skip = max(skip, 0)
             out.append("")
             continue
+        t = re.sub(r"\\(begin|end)\{\w+\*?\}(\[[^]]*\])?(\{[^}]*\})*", "", t)
         t = t.replace("\\_", "_").replace("\\&", "&").replace("\\%", "%").replace("\\#", "#")
         t = re.sub(r"\\(section|subsection|subsubsection|paragraph|chapter|title|caption)\*?\{([^}]*)\}", r"# \2", t)
         t = re.sub(r"\\item\b\s*", "- ", t)
