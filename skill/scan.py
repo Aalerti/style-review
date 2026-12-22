@@ -293,6 +293,41 @@ def read_pdf(p):
     return out.stdout.splitlines()
 
 
+LATEX_SKIP_ENVS = ("lstlisting", "verbatim", "minted", "tikzpicture", "tabular", "tabularx", "longtable", "table",
+                   "figure", "equation", "align", "math", "displaymath", "comment", "Verbatim", "forest")
+
+
+def latex_to_text(lines):
+    """Проза из .tex: без преамбулы, листингов, таблиц, рисунков, формул и команд оформления.
+    Номера строк сохраняются (пропущенные строки становятся пустыми)."""
+    out, skip, in_doc = [], 0, not any("\\begin{document}" in l for l in lines)
+    for line in lines:
+        t = re.sub(r"(?<!\\)%.*", "", line)
+        if "\\begin{document}" in t:
+            in_doc = True
+            out.append("")
+            continue
+        opened = re.findall(r"\\begin\{(\w+)\*?\}", t)
+        closed = re.findall(r"\\end\{(\w+)\*?\}", t)
+        if any(e in LATEX_SKIP_ENVS for e in opened):
+            skip += sum(e in LATEX_SKIP_ENVS for e in opened)
+        if not in_doc or skip or "&" in t and "\\\\" in t:
+            skip -= sum(e in LATEX_SKIP_ENVS for e in closed)
+            skip = max(skip, 0)
+            out.append("")
+            continue
+        t = t.replace("\\_", "_").replace("\\&", "&").replace("\\%", "%").replace("\\#", "#")
+        t = re.sub(r"\\(section|subsection|subsubsection|paragraph|chapter|title|caption)\*?\{([^}]*)\}", r"# \2", t)
+        t = re.sub(r"\\item\b\s*", "- ", t)
+        t = re.sub(r"\\(cite|ref|label|eqref|pageref|includegraphics|input|include|url|hspace|vspace)\*?(\[[^]]*\])?\{[^}]*\}", "", t)
+        for _ in range(3):
+            t = re.sub(r"\\[a-zA-Z]+\*?(\[[^]]*\])?\{([^{}]*)\}", r"\2", t)  # \textbf{x} -> x
+        t = re.sub(r"\\[a-zA-Z]+\*?", "", t).replace("~", " ").replace("{", "").replace("}", "")
+        t = re.sub(r"\$[^$]*\$", "X", t)
+        out.append(t if t.strip() else "")
+    return out
+
+
 def extract(p):
     ext = p.suffix.lower()
     if ext == ".docx":
@@ -301,6 +336,8 @@ def extract(p):
         return read_pptx(p), "text"
     if ext == ".pdf":
         return read_pdf(p), "text"
+    if ext == ".tex":
+        return latex_to_text(p.read_text(errors="ignore").splitlines()), "text"
     if ext in TEXT_EXT:
         return p.read_text(errors="ignore").splitlines(), "text"
     if ext in CODE_EXT:
