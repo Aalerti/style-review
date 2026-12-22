@@ -669,7 +669,7 @@ def ai_evidence(name, sents, lens, even, spread, yo, template, per1000):
     personal = [(ln, x) for ln, x in sents if PERSONAL.search(x)]
     if flagged and personal:
         n += 1
-        print(f"    {n}. [слабый] Личные вставки: {len(personal)}. Проверь, есть ли за ними настоящая деталь.")
+        print(f"    {n}. [слабый] Личные и разговорные вставки: {len(personal)}. Проверь, есть ли за ними настоящая деталь.")
         print("       почему: ИИ добавляет «кстати» и общие воспоминания, когда его просят писать как студент.")
         print("       против: у живого автора они тоже есть, поэтому решает только разговор.")
         for ln, x in personal[: len(personal) if SHOW_ALL else 5]:
