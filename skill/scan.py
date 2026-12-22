@@ -290,7 +290,47 @@ def doc_metadata(p):
 
 def read_pdf(p):
     out = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True)
-    return out.stdout.splitlines()
+    return pdf_to_text(out.stdout.split("\n"))
+
+
+GLUE = "\u200b"  # строка-разрыв внутри предложения (конец страницы): абзац не рвёт, слов не добавляет
+
+
+def pdf_to_text(lines):
+    """Проза из PDF: без титула, оглавления, листингов, таблиц, подписей, номеров страниц и списка источников.
+    Переносы слов склеиваются. Номера строк сохраняются. Нерусский текст возвращается как есть."""
+    lines = [l.replace("\f", "") for l in lines]
+    whole = "".join(lines).lower()
+    if len(re.findall("[а-яё]", whole)) < 0.5 * len(re.findall("[a-zа-яё]", whole)):
+        return lines
+    start = next((i + 1 for i, l in enumerate(lines) if re.match(r"\s*(ВВЕДЕНИЕ|Введение)\s*$", l)), 0)
+    end = next((i for i in range(len(lines) - 1, start, -1)
+                if re.match(r"\s*(СПИСОК\s+(ИСПОЛЬЗ|ЛИТЕР)|Список\s+(использ|литер)|ЛИТЕРАТУРА\s*$)", lines[i])
+                and not re.search(r"(\. ?){4}", lines[i])), len(lines))
+    out = []
+    for i, line in enumerate(lines):
+        t = re.sub(r"^[\uf0b7•▪–]\s*", "- ", line.strip())
+        cyr = len(re.findall("[а-яё]", t.lower()))
+        lat = len(re.findall("[a-z]", t.lower()))
+        heading = (t.isupper() and cyr) or (re.match(r"\d+(\.\d+)*\.?\s+[А-ЯЁ]", t) and len(t) < 70
+                                            and t[-1] not in ".;:,-")
+        drop = (not start <= i < end or not t or cyr < 3 and not re.match(r"0\d\b", t) or lat > cyr
+                or re.search(r"(\. ?){4}", t) or heading or re.search(r"\S\s{4,}\S", t)
+                or re.match(r"(Рис(унок|\.)|Листинг|Таблица)\s*\d", t))
+        out.append("" if drop else re.sub(r"\s+", " ", t))
+    last = None
+    for i, t in enumerate(out):
+        if not t:
+            continue
+        if last is not None and i - last <= 8 and re.match("[а-яё]", t):
+            if out[last].endswith(("-", "\u2010")) and " " in out[last]:
+                out[last], tail = out[last].rsplit(" ", 1)
+                out[i] = tail[:-1] + t
+            if out[last][-1:] not in ".!?:;":
+                for j in range(last + 1, i):
+                    out[j] = GLUE
+        last = i
+    return out
 
 
 LATEX_SKIP_ENVS = ("lstlisting", "verbatim", "minted", "tikzpicture", "tabular", "tabularx", "longtable", "table",
