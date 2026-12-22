@@ -43,8 +43,9 @@ def article(key):
 def verdict(path):
     if not path.exists():
         return "не скачан"
-    lens = [len(re.findall(r"[A-Za-zА-Яа-яЁё-]+", s)) for _, s in scan.sentences(scan.extract(path)[0])]
-    return scan.evenness_verdict(lens)[0] if lens else "нет текста"
+    sents = [s for _, s in scan.sentences(scan.extract(path)[0])]
+    lens = [len(re.findall(r"[A-Za-zА-Яа-яЁё-]+", s)) for s in sents]
+    return scan.evenness_verdict(lens, scan.yo_usage(" ".join(sents)))[0] if lens else "нет текста"
 
 
 def main():
@@ -60,6 +61,8 @@ def main():
     groups["ИИ: рефераты «просто», контроль"] = sorted(essays.glob("holdout*-simple/*.md"))
     groups["ИИ: рефераты обычные, контроль"] = sorted(essays.glob("holdout*-ai/*.md"))
     groups["ИИ: свежие отчёты GPT и DeepSeek"] = sorted(essays.glob("reports-fresh/*.md"))
+    groups["ИИ: замаскированные под студента, подбор"] = sorted(essays.glob("disguised-dev/*.md"))
+    groups["ИИ: замаскированные под студента, контроль"] = sorted(essays.glob("disguised-control/*.md"))
     result = {}
     for name, paths in groups.items():
         marks = [verdict(p) for p in paths]
