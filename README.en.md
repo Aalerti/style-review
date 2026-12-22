@@ -10,7 +10,7 @@ The goal: students hand in work they understand and can defend.
 
 - Code in 15 languages: features the assignment did not ask for, unused functions and fields, unreachable code.
 - Code style: boilerplate comments, techniques above the course level, extra build settings.
-- Text: long sentences, stiff wording, stock phrases, claims without facts.
+- Text: long sentences, stiff wording, stock phrases, claims without facts, sentences that are all the same length.
 - Slides: too much text, 01/02 numbering, an empty "Thank you" slide.
 - Signs of an agent: files saved in the same minute, almost all code in one commit, a docx or pptx made by a script.
 - Style: the work differs sharply from the author's earlier work.

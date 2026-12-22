@@ -14,6 +14,7 @@
   - `run_all.py` — все замеры, пишет `history.json`, `results/`, `docs/BENCHMARKS.md`;
   - `mutate.py`, `cases.json`, `expected.json` — мутации в код и эталон для чистых проектов;
   - `essays/`, `decks/`, `fixtures/` — корпус текстов, слайдов и разметка;
+  - `evenness.py`, `human_sources.json` — ложные срабатывания на текстах людей, тексты качаются в кэш;
   - `fix_check.py` — замер «исправлено по промпту».
 - `docs/` — `BENCHMARKS.md`, `MCP.md`, `PLAN.md`, отчёты `research/round-N.md`.
 
