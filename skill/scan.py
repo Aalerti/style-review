@@ -492,7 +492,7 @@ def sentences(lines):
         out.append((start, " ".join(buf)))
     result = []
     for ln, para in out:
-        for s in re.split(r"(?<=[.!?…])\s+(?=[«\"(A-ZА-ЯЁ0-9])", para):
+        for s in re.split(r"(?<=[.!?…])\s+(?=[«\"(A-ZА-ЯЁ0-9])|(?<=[а-яё\])»][.!?])\s+(?=[a-z]\w{2,})", para):
             if len(s.split()) >= 3:
                 result.append((ln, s))
     return result
