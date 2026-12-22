@@ -4,7 +4,7 @@
 
 Как меряем — в шапке `bench/run_all.py`. Коротко: в код, рефераты и презентации подкладываются известные проблемы и считается, какой процент нашёл сканер; ложные — находки на заведомо чистых работах. Фразы «вне словаря» заморожены и в правила сканера не добавляются — это проверка обобщения.
 
-## Сейчас — `7df71fc` feat(text): use consistent ё as extra evidence in the evenness score
+## Сейчас — `e55f247` fix(bench): do not count evidence references as sentence findings
 
 | Часть | Метрика | Значение |
 |---|---|---|
@@ -66,6 +66,7 @@
 | `ac668ec` fix(text): drop LaTeX environment names and quoted prompt bl | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `7ec1309` feat(text): add evenness score for uniform short sentences | 99.2% (-0.4) | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `7df71fc` feat(text): use consistent ё as extra evidence in the evenne | 99.2% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
+| `e55f247` fix(bench): do not count evidence references as sentence fin | 99.2% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 
 ## Исправление по промпту
 

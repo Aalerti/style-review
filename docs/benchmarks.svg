@@ -9,31 +9,32 @@
 <line class="g" x1="44.0" x2="233.33333333333331" y1="40.0" y2="40.0"/>
 <text x="38.0" y="44.0" text-anchor="end">100%</text>
 <text x="44.0" y="252" text-anchor="start">a6ab62f</text>
-<text x="233.3" y="252" text-anchor="end">7df71fc</text>
+<text x="233.3" y="252" text-anchor="end">e55f247</text>
 <text x="138.7" y="270" text-anchor="middle">коммиты →</text>
-<path d="M44.0,116.0 L53.0,101.7 L62.0,101.7 L71.0,90.6 L80.1,90.6 L89.1,90.6 L98.1,41.6 L107.1,41.6 L116.1,41.6 L125.1,41.6 L134.2,40.8 L143.2,40.8 L152.2,40.8 L161.2,40.8 L170.2,40.8 L179.2,40.8 L188.3,40.8 L197.3,40.8 L206.3,40.8 L215.3,40.8 L224.3,41.6 L233.3,41.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M44.0,116.0 L52.6,101.7 L61.2,101.7 L69.8,90.6 L78.4,90.6 L87.0,90.6 L95.6,41.6 L104.2,41.6 L112.8,41.6 L121.5,41.6 L130.1,40.8 L138.7,40.8 L147.3,40.8 L155.9,40.8 L164.5,40.8 L173.1,40.8 L181.7,40.8 L190.3,40.8 L198.9,40.8 L207.5,40.8 L216.1,41.6 L224.7,41.6 L233.3,41.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="44.0" cy="116.0" r="3.5" fill="var(--s1)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: найдено 61.2%</title></circle>
-<circle class="pt" cx="53.0" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: найдено 68.5%</title></circle>
-<circle class="pt" cx="62.0" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: найдено 68.5%</title></circle>
-<circle class="pt" cx="71.0" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: найдено 74.2%</title></circle>
-<circle class="pt" cx="80.1" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: найдено 74.2%</title></circle>
-<circle class="pt" cx="89.1" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: найдено 74.2%</title></circle>
-<circle class="pt" cx="98.1" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: найдено 99.2%</title></circle>
-<circle class="pt" cx="107.1" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: найдено 99.2%</title></circle>
-<circle class="pt" cx="116.1" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: найдено 99.2%</title></circle>
-<circle class="pt" cx="125.1" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: найдено 99.2%</title></circle>
-<circle class="pt" cx="134.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: найдено 99.6%</title></circle>
-<circle class="pt" cx="143.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: найдено 99.6%</title></circle>
-<circle class="pt" cx="152.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : найдено 99.6%</title></circle>
-<circle class="pt" cx="161.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : найдено 99.6%</title></circle>
-<circle class="pt" cx="170.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: найдено 99.6%</title></circle>
-<circle class="pt" cx="179.2" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: найдено 99.6%</title></circle>
-<circle class="pt" cx="188.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: найдено 99.6%</title></circle>
-<circle class="pt" cx="197.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: найдено 99.6%</title></circle>
-<circle class="pt" cx="206.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: найдено 99.6%</title></circle>
-<circle class="pt" cx="215.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : найдено 99.6%</title></circle>
-<circle class="pt" cx="224.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: найдено 99.2%</title></circle>
-<circle class="pt" cx="233.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: найдено 99.2%</title></circle>
+<circle class="pt" cx="52.6" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: найдено 68.5%</title></circle>
+<circle class="pt" cx="61.2" cy="101.7" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: найдено 68.5%</title></circle>
+<circle class="pt" cx="69.8" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: найдено 74.2%</title></circle>
+<circle class="pt" cx="78.4" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: найдено 74.2%</title></circle>
+<circle class="pt" cx="87.0" cy="90.6" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: найдено 74.2%</title></circle>
+<circle class="pt" cx="95.6" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: найдено 99.2%</title></circle>
+<circle class="pt" cx="104.2" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: найдено 99.2%</title></circle>
+<circle class="pt" cx="112.8" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: найдено 99.2%</title></circle>
+<circle class="pt" cx="121.5" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: найдено 99.2%</title></circle>
+<circle class="pt" cx="130.1" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: найдено 99.6%</title></circle>
+<circle class="pt" cx="138.7" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: найдено 99.6%</title></circle>
+<circle class="pt" cx="147.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : найдено 99.6%</title></circle>
+<circle class="pt" cx="155.9" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : найдено 99.6%</title></circle>
+<circle class="pt" cx="164.5" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: найдено 99.6%</title></circle>
+<circle class="pt" cx="173.1" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: найдено 99.6%</title></circle>
+<circle class="pt" cx="181.7" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: найдено 99.6%</title></circle>
+<circle class="pt" cx="190.3" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: найдено 99.6%</title></circle>
+<circle class="pt" cx="198.9" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: найдено 99.6%</title></circle>
+<circle class="pt" cx="207.5" cy="40.8" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : найдено 99.6%</title></circle>
+<circle class="pt" cx="216.1" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: найдено 99.2%</title></circle>
+<circle class="pt" cx="224.7" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: найдено 99.2%</title></circle>
+<circle class="pt" cx="233.3" cy="41.6" r="3.5" fill="var(--s1)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: найдено 99.2%</title></circle>
 <text x="241.3" y="45.6">найдено 99.2%</text>
 <text class="t" x="433.3333333333333" y="22">Тексты: найдено ИИ-фраз</text>
 <line class="g" x1="433.3333333333333" x2="622.6666666666666" y1="236.0" y2="236.0"/>
@@ -43,100 +44,104 @@
 <line class="g" x1="433.3333333333333" x2="622.6666666666666" y1="40.0" y2="40.0"/>
 <text x="427.3333333333333" y="44.0" text-anchor="end">100%</text>
 <text x="433.3" y="252" text-anchor="start">a6ab62f</text>
-<text x="622.7" y="252" text-anchor="end">7df71fc</text>
+<text x="622.7" y="252" text-anchor="end">e55f247</text>
 <text x="528.0" y="270" text-anchor="middle">коммиты →</text>
-<path d="M433.3,172.1 L442.3,172.1 L451.4,172.1 L460.4,40.0 L469.4,40.0 L478.4,40.0 L487.4,40.0 L496.4,40.0 L505.5,40.0 L514.5,40.0 L523.5,40.0 L532.5,40.0 L541.5,40.0 L550.5,40.0 L559.6,40.0 L568.6,40.0 L577.6,40.0 L586.6,40.0 L595.6,40.0 L604.6,40.0 L613.7,40.0 L622.7,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M433.3,172.1 L441.9,172.1 L450.5,172.1 L459.2,40.0 L467.8,40.0 L476.4,40.0 L485.0,40.0 L493.6,40.0 L502.2,40.0 L510.8,40.0 L519.4,40.0 L528.0,40.0 L536.6,40.0 L545.2,40.0 L553.8,40.0 L562.4,40.0 L571.0,40.0 L579.6,40.0 L588.2,40.0 L596.8,40.0 L605.5,40.0 L614.1,40.0 L622.7,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: в словаре 32.6%</title></circle>
-<circle class="pt" cx="442.3" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: в словаре 32.6%</title></circle>
-<circle class="pt" cx="451.4" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: в словаре 32.6%</title></circle>
-<circle class="pt" cx="460.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: в словаре 100%</title></circle>
-<circle class="pt" cx="469.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: в словаре 100%</title></circle>
-<circle class="pt" cx="478.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: в словаре 100%</title></circle>
-<circle class="pt" cx="487.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: в словаре 100%</title></circle>
-<circle class="pt" cx="496.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: в словаре 100%</title></circle>
-<circle class="pt" cx="505.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: в словаре 100%</title></circle>
-<circle class="pt" cx="514.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: в словаре 100%</title></circle>
-<circle class="pt" cx="523.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: в словаре 100%</title></circle>
-<circle class="pt" cx="532.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: в словаре 100%</title></circle>
-<circle class="pt" cx="541.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : в словаре 100%</title></circle>
-<circle class="pt" cx="550.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : в словаре 100%</title></circle>
-<circle class="pt" cx="559.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: в словаре 100%</title></circle>
-<circle class="pt" cx="568.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: в словаре 100%</title></circle>
-<circle class="pt" cx="577.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: в словаре 100%</title></circle>
-<circle class="pt" cx="586.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: в словаре 100%</title></circle>
-<circle class="pt" cx="595.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: в словаре 100%</title></circle>
-<circle class="pt" cx="604.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : в словаре 100%</title></circle>
-<circle class="pt" cx="613.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: в словаре 100%</title></circle>
-<circle class="pt" cx="622.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: в словаре 100%</title></circle>
-<path d="M433.3,236.0 L442.3,236.0 L451.4,236.0 L460.4,236.0 L469.4,236.0 L478.4,236.0 L487.4,236.0 L496.4,236.0 L505.5,236.0 L514.5,236.0 L523.5,236.0 L532.5,78.4 L541.5,99.6 L550.5,99.6 L559.6,101.5 L568.6,101.5 L577.6,101.5 L586.6,101.5 L595.6,101.5 L604.6,101.5 L613.7,101.5 L622.7,101.5" fill="none" stroke="var(--s2)" stroke-width="2"/>
+<circle class="pt" cx="441.9" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: в словаре 32.6%</title></circle>
+<circle class="pt" cx="450.5" cy="172.1" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: в словаре 32.6%</title></circle>
+<circle class="pt" cx="459.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: в словаре 100%</title></circle>
+<circle class="pt" cx="467.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: в словаре 100%</title></circle>
+<circle class="pt" cx="476.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: в словаре 100%</title></circle>
+<circle class="pt" cx="485.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: в словаре 100%</title></circle>
+<circle class="pt" cx="493.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: в словаре 100%</title></circle>
+<circle class="pt" cx="502.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: в словаре 100%</title></circle>
+<circle class="pt" cx="510.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: в словаре 100%</title></circle>
+<circle class="pt" cx="519.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: в словаре 100%</title></circle>
+<circle class="pt" cx="528.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: в словаре 100%</title></circle>
+<circle class="pt" cx="536.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : в словаре 100%</title></circle>
+<circle class="pt" cx="545.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : в словаре 100%</title></circle>
+<circle class="pt" cx="553.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: в словаре 100%</title></circle>
+<circle class="pt" cx="562.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: в словаре 100%</title></circle>
+<circle class="pt" cx="571.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: в словаре 100%</title></circle>
+<circle class="pt" cx="579.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: в словаре 100%</title></circle>
+<circle class="pt" cx="588.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: в словаре 100%</title></circle>
+<circle class="pt" cx="596.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : в словаре 100%</title></circle>
+<circle class="pt" cx="605.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: в словаре 100%</title></circle>
+<circle class="pt" cx="614.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: в словаре 100%</title></circle>
+<circle class="pt" cx="622.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: в словаре 100%</title></circle>
+<path d="M433.3,236.0 L441.9,236.0 L450.5,236.0 L459.2,236.0 L467.8,236.0 L476.4,236.0 L485.0,236.0 L493.6,236.0 L502.2,236.0 L510.8,236.0 L519.4,236.0 L528.0,78.4 L536.6,99.6 L545.2,99.6 L553.8,101.5 L562.4,101.5 L571.0,101.5 L579.6,101.5 L588.2,101.5 L596.8,101.5 L605.5,101.5 L614.1,101.5 L622.7,101.5" fill="none" stroke="var(--s2)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: вне словаря 0%</title></circle>
-<circle class="pt" cx="442.3" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: вне словаря 0%</title></circle>
-<circle class="pt" cx="451.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: вне словаря 0%</title></circle>
-<circle class="pt" cx="460.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: вне словаря 0%</title></circle>
-<circle class="pt" cx="469.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: вне словаря 0%</title></circle>
-<circle class="pt" cx="478.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: вне словаря 0%</title></circle>
-<circle class="pt" cx="487.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: вне словаря 0%</title></circle>
-<circle class="pt" cx="496.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: вне словаря 0%</title></circle>
-<circle class="pt" cx="505.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: вне словаря 0%</title></circle>
-<circle class="pt" cx="514.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: вне словаря 0%</title></circle>
-<circle class="pt" cx="523.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: вне словаря 0%</title></circle>
-<circle class="pt" cx="532.5" cy="78.4" r="3.5" fill="var(--s2)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: вне словаря 80.4%</title></circle>
-<circle class="pt" cx="541.5" cy="99.6" r="3.5" fill="var(--s2)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : вне словаря 69.6%</title></circle>
-<circle class="pt" cx="550.5" cy="99.6" r="3.5" fill="var(--s2)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : вне словаря 69.6%</title></circle>
-<circle class="pt" cx="559.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="568.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="577.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="586.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="595.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="604.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : вне словаря 68.6%</title></circle>
-<circle class="pt" cx="613.7" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: вне словаря 68.6%</title></circle>
-<circle class="pt" cx="622.7" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: вне словаря 68.6%</title></circle>
-<path d="M433.3,228.2 L442.3,228.2 L451.4,228.2 L460.4,196.8 L469.4,196.8 L478.4,196.8 L487.4,196.8 L496.4,196.8 L505.5,196.8 L514.5,196.8 L523.5,196.8 L532.5,157.6 L541.5,165.4 L550.5,165.4 L559.6,165.4 L568.6,165.4 L577.6,165.4 L586.6,165.4 L595.6,165.4 L604.6,165.4 L613.7,165.4 L622.7,165.4" fill="none" stroke="var(--s3)" stroke-width="2"/>
+<circle class="pt" cx="441.9" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: вне словаря 0%</title></circle>
+<circle class="pt" cx="450.5" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: вне словаря 0%</title></circle>
+<circle class="pt" cx="459.2" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: вне словаря 0%</title></circle>
+<circle class="pt" cx="467.8" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: вне словаря 0%</title></circle>
+<circle class="pt" cx="476.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: вне словаря 0%</title></circle>
+<circle class="pt" cx="485.0" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: вне словаря 0%</title></circle>
+<circle class="pt" cx="493.6" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: вне словаря 0%</title></circle>
+<circle class="pt" cx="502.2" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: вне словаря 0%</title></circle>
+<circle class="pt" cx="510.8" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: вне словаря 0%</title></circle>
+<circle class="pt" cx="519.4" cy="236.0" r="3.5" fill="var(--s2)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: вне словаря 0%</title></circle>
+<circle class="pt" cx="528.0" cy="78.4" r="3.5" fill="var(--s2)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: вне словаря 80.4%</title></circle>
+<circle class="pt" cx="536.6" cy="99.6" r="3.5" fill="var(--s2)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : вне словаря 69.6%</title></circle>
+<circle class="pt" cx="545.2" cy="99.6" r="3.5" fill="var(--s2)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : вне словаря 69.6%</title></circle>
+<circle class="pt" cx="553.8" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="562.4" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="571.0" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="579.6" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="588.2" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="596.8" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : вне словаря 68.6%</title></circle>
+<circle class="pt" cx="605.5" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="614.1" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: вне словаря 68.6%</title></circle>
+<circle class="pt" cx="622.7" cy="101.5" r="3.5" fill="var(--s2)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: вне словаря 68.6%</title></circle>
+<path d="M433.3,228.2 L441.9,228.2 L450.5,228.2 L459.2,196.8 L467.8,196.8 L476.4,196.8 L485.0,196.8 L493.6,196.8 L502.2,196.8 L510.8,196.8 L519.4,196.8 L528.0,157.6 L536.6,165.4 L545.2,165.4 L553.8,165.4 L562.4,165.4 L571.0,165.4 L579.6,165.4 L588.2,165.4 L596.8,165.4 L605.5,165.4 L614.1,165.4 L622.7,165.4" fill="none" stroke="var(--s3)" stroke-width="2"/>
 <circle class="pt" cx="433.3" cy="228.2" r="3.5" fill="var(--s3)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: контрольный 4%</title></circle>
-<circle class="pt" cx="442.3" cy="228.2" r="3.5" fill="var(--s3)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: контрольный 4%</title></circle>
-<circle class="pt" cx="451.4" cy="228.2" r="3.5" fill="var(--s3)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: контрольный 4%</title></circle>
-<circle class="pt" cx="460.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: контрольный 20%</title></circle>
-<circle class="pt" cx="469.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: контрольный 20%</title></circle>
-<circle class="pt" cx="478.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: контрольный 20%</title></circle>
-<circle class="pt" cx="487.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: контрольный 20%</title></circle>
-<circle class="pt" cx="496.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: контрольный 20%</title></circle>
-<circle class="pt" cx="505.5" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: контрольный 20%</title></circle>
-<circle class="pt" cx="514.5" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: контрольный 20%</title></circle>
-<circle class="pt" cx="523.5" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: контрольный 20%</title></circle>
-<circle class="pt" cx="532.5" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: контрольный 40%</title></circle>
-<circle class="pt" cx="541.5" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : контрольный 36%</title></circle>
-<circle class="pt" cx="550.5" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : контрольный 36%</title></circle>
-<circle class="pt" cx="559.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: контрольный 36%</title></circle>
-<circle class="pt" cx="568.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: контрольный 36%</title></circle>
-<circle class="pt" cx="577.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: контрольный 36%</title></circle>
-<circle class="pt" cx="586.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: контрольный 36%</title></circle>
-<circle class="pt" cx="595.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: контрольный 36%</title></circle>
-<circle class="pt" cx="604.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : контрольный 36%</title></circle>
-<circle class="pt" cx="613.7" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: контрольный 36%</title></circle>
-<circle class="pt" cx="622.7" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: контрольный 36%</title></circle>
-<path d="M433.3,236.0 L442.3,236.0 L451.4,236.0 L460.4,236.0 L469.4,236.0 L478.4,236.0 L487.4,236.0 L496.4,236.0 L505.5,236.0 L514.5,236.0 L523.5,232.1 L532.5,228.2 L541.5,228.2 L550.5,228.2 L559.6,228.2 L568.6,228.2 L577.6,228.2 L586.6,228.2 L595.6,228.2 L604.6,228.2 L613.7,228.2 L622.7,228.2" fill="none" stroke="var(--s4)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle class="pt" cx="441.9" cy="228.2" r="3.5" fill="var(--s3)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: контрольный 4%</title></circle>
+<circle class="pt" cx="450.5" cy="228.2" r="3.5" fill="var(--s3)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: контрольный 4%</title></circle>
+<circle class="pt" cx="459.2" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: контрольный 20%</title></circle>
+<circle class="pt" cx="467.8" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: контрольный 20%</title></circle>
+<circle class="pt" cx="476.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: контрольный 20%</title></circle>
+<circle class="pt" cx="485.0" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: контрольный 20%</title></circle>
+<circle class="pt" cx="493.6" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: контрольный 20%</title></circle>
+<circle class="pt" cx="502.2" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: контрольный 20%</title></circle>
+<circle class="pt" cx="510.8" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: контрольный 20%</title></circle>
+<circle class="pt" cx="519.4" cy="196.8" r="3.5" fill="var(--s3)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: контрольный 20%</title></circle>
+<circle class="pt" cx="528.0" cy="157.6" r="3.5" fill="var(--s3)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: контрольный 40%</title></circle>
+<circle class="pt" cx="536.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : контрольный 36%</title></circle>
+<circle class="pt" cx="545.2" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : контрольный 36%</title></circle>
+<circle class="pt" cx="553.8" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: контрольный 36%</title></circle>
+<circle class="pt" cx="562.4" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: контрольный 36%</title></circle>
+<circle class="pt" cx="571.0" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: контрольный 36%</title></circle>
+<circle class="pt" cx="579.6" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: контрольный 36%</title></circle>
+<circle class="pt" cx="588.2" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: контрольный 36%</title></circle>
+<circle class="pt" cx="596.8" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : контрольный 36%</title></circle>
+<circle class="pt" cx="605.5" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: контрольный 36%</title></circle>
+<circle class="pt" cx="614.1" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: контрольный 36%</title></circle>
+<circle class="pt" cx="622.7" cy="165.4" r="3.5" fill="var(--s3)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: контрольный 36%</title></circle>
+<path d="M433.3,236.0 L441.9,236.0 L450.5,236.0 L459.2,236.0 L467.8,236.0 L476.4,236.0 L485.0,236.0 L493.6,236.0 L502.2,236.0 L510.8,236.0 L519.4,232.1 L528.0,228.2 L536.6,228.2 L545.2,228.2 L553.8,228.2 L562.4,228.2 L571.0,228.2 L579.6,228.2 L588.2,228.2 L596.8,228.2 L605.5,228.2 L614.1,228.2 L622.7,228.2" fill="none" stroke="var(--s4)" stroke-width="2" stroke-dasharray="5 4"/>
 <circle class="pt" cx="433.3" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: ложные 0%</title></circle>
-<circle class="pt" cx="442.3" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: ложные 0%</title></circle>
-<circle class="pt" cx="451.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: ложные 0%</title></circle>
-<circle class="pt" cx="460.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: ложные 0%</title></circle>
-<circle class="pt" cx="469.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: ложные 0%</title></circle>
-<circle class="pt" cx="478.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: ложные 0%</title></circle>
-<circle class="pt" cx="487.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: ложные 0%</title></circle>
-<circle class="pt" cx="496.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: ложные 0%</title></circle>
-<circle class="pt" cx="505.5" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: ложные 0%</title></circle>
-<circle class="pt" cx="514.5" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: ложные 0%</title></circle>
-<circle class="pt" cx="523.5" cy="232.1" r="3.5" fill="var(--s4)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: ложные 2%</title></circle>
-<circle class="pt" cx="532.5" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: ложные 4%</title></circle>
-<circle class="pt" cx="541.5" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : ложные 4%</title></circle>
-<circle class="pt" cx="550.5" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : ложные 4%</title></circle>
-<circle class="pt" cx="559.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: ложные 4%</title></circle>
-<circle class="pt" cx="568.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: ложные 4%</title></circle>
-<circle class="pt" cx="577.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: ложные 4%</title></circle>
-<circle class="pt" cx="586.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: ложные 4%</title></circle>
-<circle class="pt" cx="595.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: ложные 4%</title></circle>
-<circle class="pt" cx="604.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : ложные 4%</title></circle>
-<circle class="pt" cx="613.7" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: ложные 4%</title></circle>
-<circle class="pt" cx="622.7" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: ложные 4%</title></circle>
+<circle class="pt" cx="441.9" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: ложные 0%</title></circle>
+<circle class="pt" cx="450.5" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: ложные 0%</title></circle>
+<circle class="pt" cx="459.2" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: ложные 0%</title></circle>
+<circle class="pt" cx="467.8" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: ложные 0%</title></circle>
+<circle class="pt" cx="476.4" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: ложные 0%</title></circle>
+<circle class="pt" cx="485.0" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: ложные 0%</title></circle>
+<circle class="pt" cx="493.6" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: ложные 0%</title></circle>
+<circle class="pt" cx="502.2" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: ложные 0%</title></circle>
+<circle class="pt" cx="510.8" cy="236.0" r="3.5" fill="var(--s4)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: ложные 0%</title></circle>
+<circle class="pt" cx="519.4" cy="232.1" r="3.5" fill="var(--s4)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: ложные 2%</title></circle>
+<circle class="pt" cx="528.0" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: ложные 4%</title></circle>
+<circle class="pt" cx="536.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : ложные 4%</title></circle>
+<circle class="pt" cx="545.2" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : ложные 4%</title></circle>
+<circle class="pt" cx="553.8" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: ложные 4%</title></circle>
+<circle class="pt" cx="562.4" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: ложные 4%</title></circle>
+<circle class="pt" cx="571.0" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: ложные 4%</title></circle>
+<circle class="pt" cx="579.6" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: ложные 4%</title></circle>
+<circle class="pt" cx="588.2" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: ложные 4%</title></circle>
+<circle class="pt" cx="596.8" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : ложные 4%</title></circle>
+<circle class="pt" cx="605.5" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: ложные 4%</title></circle>
+<circle class="pt" cx="614.1" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: ложные 4%</title></circle>
+<circle class="pt" cx="622.7" cy="228.2" r="3.5" fill="var(--s4)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: ложные 4%</title></circle>
 <text x="630.7" y="44.0">в словаре 100%</text>
 <text x="630.7" y="105.5">вне словаря 68.6%</text>
 <text x="630.7" y="169.4">контрольный 36%</text>
@@ -149,31 +154,32 @@
 <line class="g" x1="822.6666666666666" x2="1012.0" y1="40.0" y2="40.0"/>
 <text x="816.6666666666666" y="44.0" text-anchor="end">100%</text>
 <text x="822.7" y="252" text-anchor="start">a6ab62f</text>
-<text x="1012.0" y="252" text-anchor="end">7df71fc</text>
+<text x="1012.0" y="252" text-anchor="end">e55f247</text>
 <text x="917.3" y="270" text-anchor="middle">коммиты →</text>
-<path d="M822.7,89.0 L831.7,89.0 L840.7,89.0 L849.7,89.0 L858.7,89.0 L867.7,89.0 L876.8,89.0 L885.8,40.0 L894.8,40.0 L903.8,40.0 L912.8,40.0 L921.8,40.0 L930.9,40.0 L939.9,40.0 L948.9,40.0 L957.9,40.0 L966.9,40.0 L975.9,40.0 L985.0,40.0 L994.0,40.0 L1003.0,40.0 L1012.0,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<path d="M822.7,89.0 L831.3,89.0 L839.9,89.0 L848.5,89.0 L857.1,89.0 L865.7,89.0 L874.3,89.0 L882.9,40.0 L891.5,40.0 L900.1,40.0 L908.7,40.0 L917.3,40.0 L925.9,40.0 L934.5,40.0 L943.2,40.0 L951.8,40.0 L960.4,40.0 L969.0,40.0 L977.6,40.0 L986.2,40.0 L994.8,40.0 L1003.4,40.0 L1012.0,40.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
 <circle class="pt" cx="822.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>a6ab62f feat: add style-review skill, mutation benchmark and round 1 research: найдено 75%</title></circle>
-<circle class="pt" cx="831.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: найдено 75%</title></circle>
-<circle class="pt" cx="840.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: найдено 75%</title></circle>
-<circle class="pt" cx="849.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: найдено 75%</title></circle>
-<circle class="pt" cx="858.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: найдено 75%</title></circle>
-<circle class="pt" cx="867.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: найдено 75%</title></circle>
-<circle class="pt" cx="876.8" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: найдено 75%</title></circle>
-<circle class="pt" cx="885.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: найдено 100%</title></circle>
-<circle class="pt" cx="894.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: найдено 100%</title></circle>
-<circle class="pt" cx="903.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: найдено 100%</title></circle>
-<circle class="pt" cx="912.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: найдено 100%</title></circle>
-<circle class="pt" cx="921.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: найдено 100%</title></circle>
-<circle class="pt" cx="930.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : найдено 100%</title></circle>
-<circle class="pt" cx="939.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : найдено 100%</title></circle>
-<circle class="pt" cx="948.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: найдено 100%</title></circle>
-<circle class="pt" cx="957.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: найдено 100%</title></circle>
-<circle class="pt" cx="966.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: найдено 100%</title></circle>
-<circle class="pt" cx="975.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: найдено 100%</title></circle>
-<circle class="pt" cx="985.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: найдено 100%</title></circle>
-<circle class="pt" cx="994.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : найдено 100%</title></circle>
-<circle class="pt" cx="1003.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: найдено 100%</title></circle>
-<circle class="pt" cx="1012.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: найдено 100%</title></circle>
+<circle class="pt" cx="831.3" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>0b0fc64 feat(scan): handle decorators and functions passed as arguments, add &quot;: найдено 75%</title></circle>
+<circle class="pt" cx="839.9" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>60119e5 test: blind agent review on mutants (round 2), tune scanner and benchm: найдено 75%</title></circle>
+<circle class="pt" cx="848.5" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>05c651e feat(scan): sentence-level text analysis, unused-code detection for 15: найдено 75%</title></circle>
+<circle class="pt" cx="857.1" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>fd3c1e5 docs: round 3 report, essay rewrite tests and fixes: найдено 75%</title></circle>
+<circle class="pt" cx="865.7" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>6c7483b feat(text): add bold paragraph leads to the style score (frozen before: найдено 75%</title></circle>
+<circle class="pt" cx="874.3" cy="89.0" r="3.5" fill="var(--s1)" stroke="none"><title>875ae8c feat(scan): detect write-only fields, unreachable code and unused over: найдено 75%</title></circle>
+<circle class="pt" cx="882.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>3f8ca07 feat(slides): add per-slide analysis and token-saving rules to SKILL.m: найдено 100%</title></circle>
+<circle class="pt" cx="891.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>c7db0e9 docs: round 4 report, slide corpus, city lab spec and round 5 plan: найдено 100%</title></circle>
+<circle class="pt" cx="900.1" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>b5de507 fix(scan): treat a declaration with default args and its definition as: найдено 100%</title></circle>
+<circle class="pt" cx="908.7" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>0eea0d8 feat(text): measure sentence complexity by verb clauses instead of com: найдено 100%</title></circle>
+<circle class="pt" cx="917.3" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>107ae4e feat(text): flag vague sentences without facts: найдено 100%</title></circle>
+<circle class="pt" cx="925.9" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>d2bd618 fix(text): skip definitions, examples and lists in the vague-sentence : найдено 100%</title></circle>
+<circle class="pt" cx="934.5" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>cc1d720 fix(scan): handle fields shadowed by locals and obj.field access; add : найдено 100%</title></circle>
+<circle class="pt" cx="943.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>fb2ff8b docs(skill): make simplicity the primary signal; add holdout5 and simp: найдено 100%</title></circle>
+<circle class="pt" cx="951.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>20fde57 fix(bench): keep simplicity metrics in results: найдено 100%</title></circle>
+<circle class="pt" cx="960.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>26722e1 feat(scan): add file and commit timing and direct zip input; stop pars: найдено 100%</title></circle>
+<circle class="pt" cx="969.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>573d997 feat(mcp): add stdio MCP server with review, get_instructions, get_fix: найдено 100%</title></circle>
+<circle class="pt" cx="977.6" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>055c580 fix(text): extract prose from LaTeX and skip listings, tables, figures: найдено 100%</title></circle>
+<circle class="pt" cx="986.2" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>ac668ec fix(text): drop LaTeX environment names and quoted prompt blocks from : найдено 100%</title></circle>
+<circle class="pt" cx="994.8" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7ec1309 feat(text): add evenness score for uniform short sentences: найдено 100%</title></circle>
+<circle class="pt" cx="1003.4" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>7df71fc feat(text): use consistent ё as extra evidence in the evenness score: найдено 100%</title></circle>
+<circle class="pt" cx="1012.0" cy="40.0" r="3.5" fill="var(--s1)" stroke="none"><title>e55f247 fix(bench): do not count evidence references as sentence findings: найдено 100%</title></circle>
 <text x="1020.0" y="44.0">найдено 100%</text>
 <text x="44" y="292">Наведите на точку — коммит и значение. Пунктир — ложные срабатывания (чем ниже, тем лучше).</text>
 </svg>
