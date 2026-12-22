@@ -4,15 +4,15 @@
 
 Как меряем — в шапке `bench/run_all.py`. Коротко: в код, рефераты и презентации подкладываются известные проблемы и считается, какой процент нашёл сканер; ложные — находки на заведомо чистых работах. Фразы «вне словаря» заморожены и в правила сканера не добавляются — это проверка обобщения.
 
-## Сейчас — `ac668ec` fix(text): drop LaTeX environment names and quoted prompt blocks from prose
+## Сейчас — `7ec1309` feat(text): add evenness score for uniform short sentences
 
 | Часть | Метрика | Значение |
 |---|---|---|
-| Код | найдено вставок | **99.6%** из 251 |
+| Код | найдено вставок | **99.2%** из 260 |
 | Код | — chain | 100% |
-| Код | — collide | 100% |
+| Код | — collide | 95.2% |
 | Код | — decorated | 100% |
-| Код | — field | 94.1% |
+| Код | — field | 94.4% |
 | Код | — overload | 100% |
 | Код | — plain | 100% |
 | Код | — unreachable | 100% |
@@ -64,6 +64,7 @@
 | `573d997` feat(mcp): add stdio MCP server with review, get_instruction | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `055c580` fix(text): extract prose from LaTeX and skip listings, table | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `ac668ec` fix(text): drop LaTeX environment names and quoted prompt bl | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
+| `7ec1309` feat(text): add evenness score for uniform short sentences | 99.2% (-0.4) | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 
 ## Исправление по промпту
 
