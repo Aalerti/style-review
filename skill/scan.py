@@ -290,7 +290,23 @@ def doc_metadata(p):
 
 def read_pdf(p):
     out = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True)
-    return pdf_to_text(out.stdout.split("\n"))
+    lines = out.stdout.split("\n")
+    page, pages = 1, []
+    for l in lines:
+        page += l.count("\f")
+        pages.append(page)
+    PDF_PAGES[Path(p).name] = pages
+    return pdf_to_text(lines)
+
+
+PDF_PAGES = {}  # имя файла -> номер страницы для каждой строки извлечённого текста
+
+
+def place(name, line):
+    """Где искать: страница для PDF, иначе файл:строка."""
+    fname = Path(name).name
+    pages = PDF_PAGES.get(fname)
+    return f"{fname}:{line}" + (f" (с. {pages[line - 1]})" if pages and line <= len(pages) else "")
 
 
 GLUE = "\u200b"  # строка-разрыв внутри предложения (конец страницы): абзац не рвёт, слов не добавляет
@@ -313,7 +329,7 @@ def pdf_to_text(lines):
         cyr = len(re.findall("[а-яё]", t.lower()))
         lat = len(re.findall("[a-z]", t.lower()))
         heading = (t.isupper() and cyr) or (re.match(r"\d+(\.\d+)*\.?\s+[А-ЯЁ]", t) and len(t) < 70
-                                            and t[-1] not in ".;:,-")
+                                            and t[-1] not in ".;:,-" and not re.search(r"\D\. ", t))
         drop = (not start <= i < end or not t or cyr < 3 and not re.match(r"0\d\b", t) or lat > cyr
                 or re.search(r"(\. ?){4}", t) or heading or re.search(r"\S\s{4,}\S", t)
                 or re.match(r"(Рис(унок|\.)|Листинг|Таблица)\s*\d", t))
@@ -470,7 +486,7 @@ def sentences(lines):
     if any(l.startswith("=== слайд") for l in lines):
         return [(i, l.strip()) for i, l in enumerate(lines, 1)
                 if not l.startswith("=== слайд") and len(l.split()) >= 3 and not CODE_LINE.search(l)]
-    out, buf, start, in_code = [], [], 0, False
+    paras, buf, in_code = [], [], False
     for i, line in enumerate(lines, 1):
         t = line.strip()
         if t.startswith("```"):
@@ -478,23 +494,30 @@ def sentences(lines):
             continue
         if in_code or not t or t.startswith(("#", "|", "=== слайд", "\\")) or re.match(r"^\s*\$", t):
             if buf:
-                out.append((start, " ".join(buf)))
+                paras.append(buf)
                 buf = []
             continue
         if re.match(r"^([-*•]|\d+[.)])\s+", t) and buf:
-            out.append((start, " ".join(buf)))  # пункт списка — отдельное предложение
+            paras.append(buf)  # пункт списка — отдельное предложение
             buf = []
-        t = re.sub(r"^([-*•]|\d+[.)])\s+", "", t)
-        if not buf:
-            start = i
-        buf.append(t)
+        buf.append((i, re.sub(r"^([-*•]|\d+[.)])\s+", "", t)))
     if buf:
-        out.append((start, " ".join(buf)))
+        paras.append(buf)
     result = []
-    for ln, para in out:
-        for s in re.split(r"(?<=[.!?…])\s+(?=[«\"(A-ZА-ЯЁ0-9])|(?<=[а-яё\])»][.!?])\s+(?=[a-z]\w{2,})", para):
-            if len(s.split()) >= 3:
-                result.append((ln, s))
+    for buf in paras:
+        text, starts = "", []
+        for i, t in buf:
+            starts.append((len(text), i))
+            text += t + " "
+        text = text.rstrip()
+        cuts = [m.span() for m in re.finditer(
+            r"(?<=[.!?…])\s+(?=[«\"(A-ZА-ЯЁ0-9])|(?<=[а-яё\])»][.!?])\s+(?=[a-z]\w{2,})", text)]
+        begin = 0
+        for left, right in cuts + [(len(text), len(text))]:
+            piece = text[begin:left]
+            if len(piece.split()) >= 3:
+                result.append((max(i for off, i in starts if off <= begin), piece))
+            begin = right
     return result
 
 
@@ -565,6 +588,106 @@ def slide_report(name, lines):
             print(f"    слайд {n}: {'; '.join(issues)}  ({(body[0] if body else '')[:60]})")
 
 
+WHY = {  # почему категория — признак ИИ или слабого текста, и что говорит против
+    "парная связка": "ИИ любит уравновешенные пары. Против: люди тоже так пишут, подозрительна частота",
+    "канцелярит": "готовый книжный оборот вместо глагола. Против: в научном тексте обычен и у людей",
+    "вводное": "фраза ничего не сообщает, ИИ ставит её для плавности",
+    "связка": "ИИ связывает почти каждую фразу. Против: одна-две связки — норма",
+    "оценка": "оценка без факта: ИИ хвалит предмет, но не объясняет, чем он важен",
+    "пафос": "торжественный тон не по теме, частый в текстах ИИ",
+    "штамп": "готовая фраза, которую ИИ вставляет в любую тему",
+    "оформление": "жирный термин с пояснением или эмодзи — обычная вёрстка ответов чат-бота",
+    "слайды": "типовой шаблон презентации, которую собрал генератор",
+    "комментарий": "комментарий повторяет код или описывает шаг — так ИИ поясняет код собеседнику",
+    "обработка ошибок": "ИИ ловит любую ошибку на всякий случай. Против: так делают и новички",
+    "вывод": "эмодзи и метки в выводе — привычка ИИ",
+    "лишнее": "инфраструктура на будущее, которой в лабе обычно нет. Против: могло требовать ТЗ",
+}
+PERSONAL = re.compile(r"(?i)\b(у (меня|нас) (дома|в семье|в школе)|у моей|у моего|у бабушки|у дедушки|мой (друг|брат|отец|дед)|"
+                      r"моя (мама|сестра|бабушка)|мне (стало|было|самому) \w+|я (как-то|раньше|давно|заметил\w*|задумал\w+)|"
+                      r"на мой взгляд|мне кажется|честно говоря|если честно|кстати)\b")
+
+
+def sentence_why(reasons, found):
+    """Объяснение для каждой пометки предложения."""
+    out = []
+    for r in reasons:
+        if r.startswith("длинное"):
+            out.append("длинная фраза: её тяжело читать. Это вопрос качества, а не признак ИИ")
+        elif r.startswith("сложное"):
+            out.append("несколько частей с глаголом: лучше разбить. Это вопрос качества, а не признак ИИ")
+        elif r.startswith("общая"):
+            out.append("общие слова без цифр, имён и примеров: ИИ заполняет ими место, когда не знает деталей")
+    for cat, frag, hint in found:
+        out.append(f"«{frag}» — {WHY.get(cat, cat)}. Замена: {hint}")
+    return out
+
+
+def ai_evidence(name, sents, lens, even, spread, yo, template, per1000):
+    """Раздел «Почему похоже на ИИ»: каждый признак с местом, причиной, силой и доводом против."""
+    flagged = even in ("высокая", "средняя")
+    if not flagged and template == "низкая":
+        if even != "мало текста":
+            print("  Почему похоже на ИИ: сильных признаков по всему тексту нет (это не доказывает, что писал человек)")
+        return
+    print("  Почему похоже на ИИ:")
+    n = 0
+    if flagged:
+        size, best = 6, []
+        for i in range(len(lens) - size + 1):
+            part = lens[i:i + size]
+            avg = sum(part) / size
+            best.append(((sum((x - avg) ** 2 for x in part) / size) ** 0.5, i))
+        share = 100 * sum(1 for d, _ in best if d <= 2.5) / max(len(best), 1)
+        n += 1
+        print(f"    {n}. [сильный] Одинаковый ритм. Разброс длины предложений {spread:.1f} слова, у людей обычно больше 5. "
+              f"Шесть фраз подряд почти одной длины: {share:.0f}% мест, у людей около 6%.")
+        print("       почему: модель держит одну длину, человек чередует короткие и длинные фразы.")
+        print("       против: так может писать и аккуратный автор, которого просили писать кратко.")
+        used, shown = set(), 0
+        for d, i in sorted(best):
+            if d > 2.5 or shown == (len(best) if SHOW_ALL else 7):
+                break
+            if used & set(range(i, i + size)):
+                continue
+            used |= set(range(i, i + size))
+            shown += 1
+            quote = " ".join(x for _, x in sents[i:i + size])
+            print(f"       место {place(name, sents[i][0])}: длины {', '.join(map(str, lens[i:i + size]))}. «{quote[:230]}…»")
+    if flagged and yo[0] >= 4 and yo[1] == 0:
+        n += 1
+        ex = [(ln, w) for ln, x in sents for w in re.findall("[а-яё]+", x.lower()) if w in YO_WORDS]
+        print(f"    {n}. [средний] Буква «ё» стоит везде: {yo[0]} из {yo[0]}.")
+        print("       почему: ИИ ставит «ё» всегда. В нашей выборке так было в 23 ИИ-текстах из 27 и в 4 человеческих из 46.")
+        print("       против: некоторые авторы и автозамена тоже ставят её всегда.")
+        print("       места: " + "; ".join(f"«{w}» {place(name, ln)}" for ln, w in ex[:5]))
+    if template != "низкая":
+        n += 1
+        print(f"    {n}. [сильный] Много готовых оборотов: {per1000:.0f} на 1000 слов или жирные начала абзацев.")
+        print("       почему: ИИ собирает текст из повторяющихся конструкций. Каждая объяснена в списке предложений ниже.")
+        print("       против: часть оборотов обычна для научного стиля.")
+    personal = [(ln, x) for ln, x in sents if PERSONAL.search(x)]
+    if flagged and personal:
+        n += 1
+        print(f"    {n}. [слабый] Личные вставки: {len(personal)}. Проверь, есть ли за ними настоящая деталь.")
+        print("       почему: ИИ добавляет «кстати» и общие воспоминания, когда его просят писать как студент.")
+        print("       против: у живого автора они тоже есть, поэтому решает только разговор.")
+        for ln, x in personal[: len(personal) if SHOW_ALL else 5]:
+            print(f"       место {place(name, ln)}: «{x[:160]}»")
+    pro = []
+    long_ = sum(1 for x in lens if x > 25)
+    if long_:
+        pro.append(f"есть длинные фразы ({long_})")
+    if yo[1]:
+        pro.append(f"«ё» местами пропущена ({yo[1]})")
+    trouble = [ln for ln, x in sents if re.search(r"(?i)не получ\w+|не сразу|пришлось|долго (не|искал|разбирал)|запутал|"
+                                                  r"не (понял|работал)|ошиб(ся|лась)|переделал|забыл", x)]
+    if trouble:
+        pro.append(f"автор пишет о трудностях ({', '.join(place(name, t) for t in trouble[:3])})")
+    print("    В пользу автора: " + ("; ".join(pro) if pro else "сканер ничего не нашёл: нет ни длинных фраз, ни пропущенных "
+                                    "«ё», ни рассказа о трудностях"))
+
+
 def text_report(name, lines):
     body = [l for l in lines if not l.startswith("=== слайд")]
     sents = sentences(lines)
@@ -621,13 +744,16 @@ def text_report(name, lines):
     print(f"  ровность — {even}: разброс длины предложений {spread:.1f} слова (у людей обычно больше 5), "
           f"к средней длине {ratio:.2f}, «ё» поставлена {yo[0]} раз, пропущена {yo[1]}"
           + ("; [ровность]  текст слишком ровный, похоже на ИИ" if even in ("высокая", "средняя") else ""))
+    ai_evidence(name, sents, lens, even, spread, yo, template, per1000)
     flagged.sort(key=lambda x: (-x[0], x[1]))
     limit = len(flagged) if SHOW_ALL else 15
     if flagged:
         print(f"  предложения, которые стоит упростить ({len(flagged)}, показаны первые {min(limit, len(flagged))}):")
     for score, ln, s, reasons, found in flagged[:limit]:
         tags = reasons + [f"«{frag}»" for _, frag, _ in found]
-        print(f"    {Path(name).name}:{ln}  [{'; '.join(tags)}]  {s[:160]}")
+        print(f"    {place(name, ln)}  [{'; '.join(tags)}]  {s[:160]}")
+        for why in sentence_why(reasons, found):
+            print(f"        почему: {why}")
 
 
 def simplicity_verdict(avg_len, long_share, complex_share):
@@ -1640,7 +1766,9 @@ def main():
                 continue
             for cat, rx in patterns:
                 if re.search(rx, line, re.I):
-                    print(f"  {f.name}:{i}  [{cat}]  {line.strip()[:120]}")
+                    print(f"  {place(f, i)}  [{cat}]  {line.strip()[:120]}")
+                    if cat in WHY:
+                        print(f"      почему: {WHY[cat]}")
                     break
     timeline_report(raw_args)
     build_report(paths)
