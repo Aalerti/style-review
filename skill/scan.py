@@ -616,6 +616,10 @@ def text_report(name, lines):
     print(f"  причастий на 1000 слов: {parts1000:.0f}, скобок на предложение: {parens:.2f}, "
           f"предложений-перечислений: {100 * enums:.0f}%, абзацев и пунктов с жирным началом: {bold_leads}; "
           f"оценка стиля: {verdict}")
+    even, spread, ratio, _ = evenness_verdict(lens)
+    print(f"  ровность — {even}: разброс длины предложений {spread:.1f} слова (у людей обычно больше 5), "
+          f"к средней длине {ratio:.2f}"
+          + ("; [ровность]  похоже на ИИ, которого просили писать просто" if even in ("высокая", "средняя") else ""))
     flagged.sort(key=lambda x: (-x[0], x[1]))
     limit = len(flagged) if SHOW_ALL else 15
     if flagged:
@@ -632,6 +636,25 @@ def simplicity_verdict(avg_len, long_share, complex_share):
     if avg_len >= 12 or long_share >= 0.03 or complex_share >= 0.10:
         return "средний"
     return "простой"
+
+
+def evenness_verdict(lens):
+    """Ровность: одинаковые короткие предложения почти без длинных. Так пишет ИИ, когда его просят писать просто.
+    Человек, даже если пишет коротко, чередует фразы в 3 и в 25 слов.
+    Возвращает (оценка, разброс, разброс / средняя, доля длинных)."""
+    avg = sum(lens) / len(lens)
+    spread = (sum((x - avg) ** 2 for x in lens) / len(lens)) ** 0.5
+    ratio = spread / max(avg, 1)
+    long_share = sum(1 for x in lens if x > 25) / len(lens)
+    if len(lens) < 40:
+        verdict = "мало текста"
+    elif spread <= 5 and ratio <= 0.48 and long_share <= 0.01:
+        verdict = "высокая"
+    elif spread <= 5.2 and ratio <= 0.50 and long_share <= 0.02:
+        verdict = "средняя"
+    else:
+        verdict = "низкая"
+    return verdict, spread, ratio, long_share
 
 
 def template_verdict(per1000, bold_leads, paired):
