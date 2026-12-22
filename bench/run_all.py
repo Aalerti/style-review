@@ -69,7 +69,9 @@ def scan(path, scan_py, extra=()):
 
 
 def flagged_lines(out, name):
-    return {int(n) for n in re.findall(rf"{re.escape(name)}:(\d+)", out)}
+    # ссылки из раздела «Почему похоже на ИИ» — пояснения к общей оценке, а не пометки предложений
+    marks = "\n".join(l for l in out.split("\n") if not re.match(r"\s+(место |места:|В пользу автора)", l))
+    return {int(n) for n in re.findall(rf"{re.escape(name)}:(\d+)", marks)}
 
 
 # ---------- код ----------
