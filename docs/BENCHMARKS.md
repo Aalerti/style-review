@@ -4,15 +4,15 @@
 
 Как меряем — в шапке `bench/run_all.py`. Коротко: в код, рефераты и презентации подкладываются известные проблемы и считается, какой процент нашёл сканер; ложные — находки на заведомо чистых работах. Фразы «вне словаря» заморожены и в правила сканера не добавляются — это проверка обобщения.
 
-## Сейчас — `573d997` feat(mcp): add stdio MCP server with review, get_instructions, get_fix_prompt_template and style_review prompt
+## Сейчас — `055c580` fix(text): extract prose from LaTeX and skip listings, tables, figures and math
 
 | Часть | Метрика | Значение |
 |---|---|---|
-| Код | найдено вставок | **99.6%** из 260 |
+| Код | найдено вставок | **99.6%** из 251 |
 | Код | — chain | 100% |
 | Код | — collide | 100% |
 | Код | — decorated | 100% |
-| Код | — field | 94.4% |
+| Код | — field | 94.1% |
 | Код | — overload | 100% |
 | Код | — plain | 100% |
 | Код | — unreachable | 100% |
@@ -62,6 +62,7 @@
 | `20fde57` fix(bench): keep simplicity metrics in results | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `26722e1` feat(scan): add file and commit timing and direct zip input; | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 | `573d997` feat(mcp): add stdio MCP server with review, get_instruction | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
+| `055c580` fix(text): extract prose from LaTeX and skip listings, table | 99.6% | 0 | 100% | 68.6% | 16% | 52.5% | 2.5% | 36% | 4% | 100% | 0 |
 
 ## Исправление по промпту
 
